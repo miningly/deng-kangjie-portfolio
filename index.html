@@ -1,65 +1,88 @@
 <!doctype html>
 <html lang="zh-CN">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="邓康杰的个人设计主页，关注产品体验与视觉系统。" />
-  <title>邓康杰｜个人主页</title>
-  <link rel="stylesheet" href="styles.css" />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="邓康杰的设计作品集，关注产品体验与视觉系统。">
+  <title>邓康杰｜设计作品集</title>
+  <link rel="stylesheet" href="styles.css">
 </head>
 <body class="home-page">
+  <a class="skip-link" href="#main">跳至正文</a>
   <header class="site-header">
-    <a class="brand" href="index.html" aria-label="邓康杰，返回首页"><span class="brand-mark" aria-hidden="true">DK</span><span class="brand-text"><strong>邓康杰</strong><small>DENG KANGJIE</small></span></a>
-    <nav id="site-nav" class="site-nav" aria-label="主导航">
-      <a href="#works">作品</a><a href="#about">关于</a><a href="#direction">方向</a>
-    </nav>
-    <div class="header-actions"><a class="header-contact" href="#contact">联系<span aria-hidden="true">↗</span></a><button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">菜单</button></div>
+    <div class="site-header-inner shell">
+      <a class="brand" href="index.html" aria-label="邓康杰，返回首页"><span class="brand-mark" aria-hidden="true">DK</span><strong>邓康杰</strong></a>
+      <nav id="site-nav" class="site-nav" aria-label="主导航">
+        <a href="#works">作品</a>
+        <a href="#about">关于</a>
+        <a href="#direction">方向</a>
+      </nav>
+      <div class="header-actions">
+        <a class="header-contact" href="#contact">联系 <span aria-hidden="true">↗</span></a>
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">菜单</button>
+      </div>
+    </div>
   </header>
 
-  <main id="top">
-    <section class="home-hero section-pad">
-      <div class="home-hero-copy reveal">
-        <p class="eyebrow">INDUSTRIAL DESIGN · PRODUCT · VISUAL</p>
-        <h1>你好，我是<br><em>邓康杰。</em></h1>
-        <p class="home-intro">我关注人与信息、界面和日常物件之间的关系，喜欢从真实场景出发，把问题整理成可理解、可使用的设计。</p>
+  <main id="main" tabindex="-1">
+    <section class="home-hero shell" aria-labelledby="hello">
+      <div class="home-hero-copy">
+        <p class="eyebrow hero-kicker"><span aria-hidden="true"></span>设计作品集 <span class="kicker-year">2026</span></p>
+        <h1 id="hello">你好，我是<br><em>邓康杰</em></h1>
+        <p class="home-intro">我关注人与界面、信息和日常物件如何互动。我从真实场景出发，让复杂的任务更容易完成。</p>
+        <a class="primary-link" href="#works">浏览作品 <span aria-hidden="true">↓</span></a>
       </div>
-      <div class="home-index reveal" aria-label="个人信息"><span>2026</span><b>DESIGN<br>PORTFOLIO</b></div>
+      <div class="hero-art" aria-hidden="true">
+        <div class="art-orbits"></div>
+        <div class="art-object"></div>
+        <div class="art-center"></div>
+        <span class="art-cross art-cross-top"></span>
+        <span class="art-cross art-cross-bottom"></span>
+      </div>
     </section>
 
-    <section id="works" class="work-entry section-pad reveal" data-step="01">
+    <section id="works" class="work-entry shell" aria-labelledby="works-title">
       <div class="section-heading">
-        <p class="eyebrow">SELECTED WORKS</p>
-        <h2>两个项目，<br>两种设计视角。</h2>
-        <p class="section-note">从产品体验到视觉系统，查看我如何从场景、信息和规则出发推进设计。</p>
+        <div><p class="eyebrow" lang="en">Selected work</p><h2 id="works-title">精选作品</h2></div>
+        <p>从电影发现到智能家居，探索任务流程与视觉语言。</p>
       </div>
-      <div id="work-entry-list" class="work-entry-list" aria-label="作品目录"></div>
+      <div id="work-entry-list" class="work-entry-list"></div>
+      <noscript>
+        <ul class="plain-project-links">
+          <li><a href="movie.html">电影盒子</a></li>
+          <li><a href="icons.html">未来家居图标</a></li>
+        </ul>
+      </noscript>
     </section>
 
-    <section id="about" class="profile-section section-pad reveal" data-step="02">
-      <div><p class="eyebrow">ABOUT ME</p><h2>把观察变成<br>清晰的体验。</h2></div>
-      <div class="profile-copy"><p>我正在积累产品设计、交互设计和视觉系统方面的实践。比起堆叠效果，我更在意设计是否回应了真实需求，是否让用户少犹豫一步。</p><p>我的工作通常从用户、场景和信息结构开始，再通过流程、界面和视觉规则，把想法推进到可以被使用的状态。</p><div class="profile-metrics"><div><strong>02</strong><span>selected projects</span></div><div><strong>03</strong><span>design directions</span></div><div><strong>01</strong><span>clear intention</span></div></div></div>
+    <section id="about" class="profile-section" aria-labelledby="about-title">
+      <div class="profile-layout shell">
+        <div><p class="eyebrow" lang="en">About</p><h2 id="about-title">把观察变成<br>清晰的体验</h2></div>
+        <div class="profile-copy">
+          <p>我正在积累产品设计、交互设计和视觉系统方面的实践。我在意设计是否回应真实需求，是否能让用户少犹豫一步。</p>
+          <p>我的工作通常从用户、场景和信息结构开始，再通过流程、界面和视觉规则，把想法推进到可以被使用的状态。</p>
+        </div>
+      </div>
     </section>
 
-    <section id="direction" class="direction-section section-pad reveal" data-step="03">
-      <div class="direction-heading"><p class="eyebrow">DESIGN DIRECTION</p><h2>我喜欢处理<br>复杂但具体的问题。</h2></div>
+    <section id="direction" class="direction-section shell" aria-labelledby="direction-title">
+      <div class="section-heading"><div><p class="eyebrow" lang="en">Design practice</p><h2 id="direction-title">设计方向</h2></div></div>
       <div class="direction-grid">
-        <article><span>01</span><p class="direction-kicker">PRODUCT / FLOW</p><h3>产品体验</h3><p>从需求分析、信息架构到任务流程，帮助用户更快理解并完成下一步。</p></article>
-        <article><span>02</span><p class="direction-kicker">VISUAL / SYSTEM</p><h3>视觉系统</h3><p>用网格、比例、线条和组件建立可识别、可延展的视觉语言。</p></article>
-        <article><span>03</span><p class="direction-kicker">METHOD / REVIEW</p><h3>持续学习</h3><p>在每个项目里记录判断依据，让设计过程能够被复盘和继续使用。</p></article>
+        <article><h3>产品体验</h3><p>从需求分析、信息架构到任务流程，帮助用户更快理解并完成下一步。</p></article>
+        <article><h3>视觉系统</h3><p>用网格、比例、线条和组件建立可识别、可延展的视觉语言。</p></article>
+        <article><h3>持续学习</h3><p>在每个项目里记录判断依据，让设计过程能够被复盘和继续使用。</p></article>
       </div>
     </section>
-
-
   </main>
 
-  <footer id="contact" class="site-footer section-pad">
-    <div><p class="eyebrow">CONTACT</p><h2>一起把想法做成<br>可被使用的东西。</h2></div>
-    <div class="footer-links"><p>邓康杰</p><p>Industrial Design · Product Experience · Visual System</p><p class="contact-placeholder">联系方式待补充</p></div>
-    <p class="copyright">© 2026 Deng Kangjie · Built with care</p>
+  <footer id="contact" class="site-footer">
+    <div class="footer-inner shell">
+      <div><p class="eyebrow" lang="en">Contact</p><h2>联系</h2><p>联系方式待补充。</p></div>
+      <a href="#main">返回顶部 <span aria-hidden="true">↑</span></a>
+      <small lang="en">© 2026 Deng Kangjie</small>
+    </div>
   </footer>
   <script src="projects.js"></script>
   <script src="script.js"></script>
 </body>
 </html>
-
-
