@@ -11,7 +11,10 @@
   <a class="skip-link" href="#main">跳至正文</a>
   <header class="site-header">
     <div class="site-header-inner shell">
-      <a class="brand" href="index.html" aria-label="邓康杰，返回首页"><span class="brand-mark" aria-hidden="true">DK</span><strong>邓康杰</strong></a>
+      <a class="brand" href="index.html" aria-label="邓康杰，返回首页">
+        <span class="monogram" aria-hidden="true">DK<span>.</span></span>
+        <strong>邓康杰</strong>
+      </a>
       <nav id="site-nav" class="site-nav" aria-label="主导航">
         <a href="#works">作品</a>
         <a href="#about">关于</a>
@@ -19,45 +22,140 @@
       </nav>
       <div class="header-actions">
         <a class="header-contact" href="#contact">联系 <span aria-hidden="true">↗</span></a>
-        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">菜单</button>
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="导航菜单"><span></span><span></span></button>
       </div>
     </div>
   </header>
 
   <main id="main" tabindex="-1">
     <section class="home-hero shell" aria-labelledby="hello">
-      <div class="home-hero-copy">
-        <p class="eyebrow hero-kicker"><span aria-hidden="true"></span>设计作品集 <span class="kicker-year">2026</span></p>
-        <h1 id="hello">你好，我是<br><em>邓康杰</em></h1>
-        <p class="home-intro">我关注人与界面、信息和日常物件如何互动。我从真实场景出发，让复杂的任务更容易完成。</p>
-        <a class="primary-link" href="#works">浏览作品 <span aria-hidden="true">↓</span></a>
+      <div class="greeting">
+        <h1 id="hello">
+          <span class="hello-line">你好，<svg viewBox="0 0 208 83" aria-hidden="true">
+            <g stroke="currentColor" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" fill="none">
+              <path pathLength="1" d="M28 12L8 70M68 8Q48 47 48 71M6 49Q31 40 63 37"/>
+              <path pathLength="1" d="M58 61Q92 49 86 42C76 32 54 71 77 69C99 67 117 17 111 12C103 6 82 81 105 67C122 56 146 6 133 13C123 20 101 96 137 57"/>
+              <path pathLength="1" d="M151 44C137 39 124 76 144 68C157 63 163 42 151 44Q151 56 167 48M189 15L175 51M170 67l2 -3"/>
+            </g>
+          </svg></span>
+          <span>我是<span class="signature">邓康杰<svg viewBox="0 0 250 30" preserveAspectRatio="none" aria-hidden="true">
+            <path pathLength="1" d="M4 25Q126 -2 244 7Q136 10 54 26Q170 14 229 21" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="6"/>
+          </svg></span></span>
+        </h1>
+        <p class="home-intro">我关注人与界面、信息和日常物件如何互动。<br>我从真实场景出发，让复杂的任务更容易完成。</p>
       </div>
-      <div class="hero-art" aria-hidden="true">
-        <div class="art-orbits"></div>
-        <div class="art-object"></div>
-        <div class="art-center"></div>
-        <span class="art-cross art-cross-top"></span>
-        <span class="art-cross art-cross-bottom"></span>
-      </div>
+      <button class="pal" type="button" aria-label="和小电脑打招呼">
+        <svg viewBox="0 0 600 430" fill="none" stroke="#191919" stroke-width="4.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <defs>
+            <pattern id="screenLines" width="4" height="5" patternUnits="userSpaceOnUse">
+              <path d="M0 2h4" stroke="#fff" stroke-width=".8" opacity=".1"/>
+            </pattern>
+            <pattern id="dots" width="6" height="6" patternUnits="userSpaceOnUse">
+              <circle cx="2" cy="2" r="1.2" fill="#191919" stroke="none" opacity=".42"/>
+            </pattern>
+            <path id="glint" d="M0 -27Q3 -4 21 0Q4 3 0 27Q-3 5 -21 0Q-3 -3 0 -27Z"/>
+          </defs>
+          <path d="M59 300C-24 355 55 389 293 311S651 115 552 104C483 96 337 130 222 194C145 237 84 279 63 323" stroke="#3155f6" stroke-width="6"/>
+          <ellipse cx="290" cy="400" rx="145" ry="10" stroke="none" fill="#191919"/>
+          <g class="confetti">
+            <use href="#glint" transform="translate(445 57) rotate(13) scale(1.23)" fill="#ffd63e" stroke-width="3"/>
+            <use href="#glint" transform="translate(483 65) scale(.5)" fill="#191919"/>
+            <use href="#glint" transform="translate(62 241) rotate(-9) scale(.83)" fill="#ff582a"/>
+            <use href="#glint" transform="translate(100 259) scale(.41)" fill="#191919"/>
+            <path d="M173 72l-19 -20M191 57l-5 -27M210 52l5 -17M505 189l10 -14M518 204l22 -8" stroke="#ff582a" stroke-width="7"/>
+          </g>
+          <g class="pal-body">
+            <!-- Rubber hose legs and two high-tops -->
+            <path d="M243 253Q248 330 170 335M334 260Q350 350 424 331" stroke-width="30"/>
+            <g transform="rotate(-28 139 325)">
+              <path d="M185 312Q184 287 151 281C87 264 54 306 77 335Q95 354 188 351L201 329Z" fill="#ff572b"/>
+              <path d="M115 279Q66 278 68 319L73 330Q98 338 119 334Q99 304 115 279Z" fill="#fffbee"/>
+              <path d="M68 321Q123 342 195 332Q203 347 193 355Q114 364 69 338Q63 329 68 321Z" fill="#fffbee"/>
+              <path d="M132 280l-6 16m22 -13l-5 15m19 -11l-4 14" stroke="#fffbee" stroke-width="6"/>
+              <rect x="170" y="294" width="31" height="46" rx="10" fill="#fffbee" transform="rotate(-10 185 317)"/>
+              <path d="M187 304l3 13"/>
+            </g>
+            <g transform="translate(0 -12) rotate(-32 428 340)">
+              <path d="M399 304Q409 279 430 292L461 313L454 390Q404 402 389 378Q377 360 406 341Z" fill="#ff572b"/>
+              <path d="M391 357Q407 370 445 363L445 394Q371 397 391 357Z" fill="#fffbee"/>
+              <path d="M443 303Q457 297 463 315L461 389Q455 401 441 393Z" fill="#fffbee"/>
+              <path d="M403 347l15 4m-12 -16l15 4" stroke="#fffbee" stroke-width="5"/>
+              <rect x="388" y="291" width="28" height="48" rx="10" fill="#fffbee"/>
+            </g>
+            <path d="M185 214Q110 230 100 153M415 196Q458 192 480 251" stroke-width="24"/>
+            <g class="peace">
+              <path d="M87 176Q57 160 69 137L46 104C36 85 55 74 68 91L90 118L83 78C79 54 106 53 110 76L119 118Q142 118 140 138Q149 156 122 173Z" fill="#fffdf3"/>
+              <path d="M117 119Q103 112 91 128Q80 142 101 149L114 151M139 136Q132 123 117 129L103 135Q92 147 110 152L118 152Q105 157 108 168M69 137Q73 128 83 127"/>
+              <rect x="81" y="166" width="51" height="20" rx="10" fill="#fffdf3" transform="rotate(-12 106 176)"/>
+            </g>
+            <!-- Case and ventilation -->
+            <g transform="rotate(-6 290 177)">
+              <path d="M181 88L243 60Q252 56 276 58L400 68Q429 71 429 98V216Q429 236 406 248L354 277Z" fill="#e4dfcc"/>
+              <path d="M376 102L427 85V222Q426 236 406 248L353 276Z" fill="url(#dots)" stroke="none"/>
+              <path d="M369 102L418 78M390 138v47m10 -51v46m10 -51v46"/>
+              <rect x="158" y="85" width="220" height="197" rx="23" fill="#fff9e9"/>
+              <path d="M183 115C199 103 330 106 347 115C359 122 359 202 348 213C335 225 199 223 185 213C171 205 171 125 183 115Z" fill="#191919"/>
+              <path d="M193 131Q195 124 218 124" stroke="#686860" stroke-width="5"/>
+              <g class="face">
+                <g class="eyes" fill="#fffdf2" stroke="none">
+                  <ellipse cx="230" cy="157" rx="10" ry="20"/>
+                  <ellipse cx="290" cy="157" rx="10" ry="20"/>
+                </g>
+                <path class="grin" d="M232 183C246 207 275 207 289 183" stroke="#fffdf2" stroke-width="6"/>
+                <path class="cheer" d="M211 165q14 -31 29 0m39 0q15 -31 29 0" stroke="#fffdf2" stroke-width="7"/>
+                <path d="M204 181h12m88 0h12" stroke="#ff6132" stroke-width="9"/>
+              </g>
+              <rect x="185" y="115" width="165" height="98" rx="15" fill="url(#screenLines)" stroke="none"/>
+              <path d="M285 250h61" stroke-width="9"/>
+              <circle cx="192" cy="249" r="8" fill="#ff582a" stroke-width="3"/>
+              <circle cx="216" cy="249" r="5" fill="#3155f6" stroke="none"/>
+            </g>
+            <!-- A pencil tucked into the glove -->
+            <g transform="rotate(-21 475 259)">
+              <rect x="462" y="220" width="26" height="147" rx="6" fill="#ffce37"/>
+              <path d="M462 228v-12q0 -7 7 -7h12q7 0 7 7v12Z" fill="#ff593a"/>
+              <path d="M462 229h26v9h-26Z" fill="#fffdf2" stroke-width="3"/>
+              <path d="M475 240v114" stroke-width="2.6"/>
+              <path d="M462 359l13 35 13 -35Z" fill="#fff9e9"/>
+              <path d="M470 380h10l-5 14Z" fill="#191919"/>
+            </g>
+            <g fill="#fffdf3">
+              <rect x="445" y="227" width="51" height="20" rx="10" transform="rotate(-17 470 237)"/>
+              <path d="M464 245Q448 251 449 266Q442 291 462 293L482 293C498 296 512 279 505 262C504 253 494 245 485 245Z"/>
+              <path d="M484 245Q461 239 456 255Q455 266 474 266Q469 274 479 279L490 281M470 266l15 1M478 279q-8 9 5 14"/>
+            </g>
+          </g>
+        </svg>
+      </button>
     </section>
 
     <section id="works" class="work-entry shell" aria-labelledby="works-title">
-      <div class="section-heading">
-        <div><p class="eyebrow" lang="en">Selected work</p><h2 id="works-title">精选作品</h2></div>
-        <p>从电影发现到智能家居，探索任务流程与视觉语言。</p>
+      <div class="work-bar">
+        <h2 id="works-title">精选作品 <span lang="en">Selected Works</span>
+          <svg viewBox="0 0 94 46" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 17C17 2 50 1 51 17S28 31 35 16C42 1 83 11 81 41M67 29l14 12 10 -16"/></svg></h2>
+        <div class="view-controls" role="group" aria-label="作品展示方式" hidden>
+          <button type="button" data-layout="grid" aria-label="画廊视图" aria-pressed="true"><span class="tile-icon"></span></button>
+          <button type="button" data-layout="list" aria-label="列表视图" aria-pressed="false"><span class="list-icon"></span></button>
+        </div>
       </div>
-      <div id="work-entry-list" class="work-entry-list"></div>
-      <noscript>
-        <ul class="plain-project-links">
-          <li><a href="movie.html">电影盒子</a></li>
-          <li><a href="icons.html">未来家居图标</a></li>
-        </ul>
-      </noscript>
+      <div id="work-entry-list" class="work-entry-list">
+        <a href="bounce.html">蹦动 BOUNCE</a>
+        <a href="movie.html">电影盒子</a>
+        <a href="icons.html">未来家居图标</a>
+      </div>
     </section>
 
     <section id="about" class="profile-section" aria-labelledby="about-title">
       <div class="profile-layout shell">
-        <div><p class="eyebrow" lang="en">About</p><h2 id="about-title">把观察变成<br>清晰的体验</h2></div>
+        <div><p class="eyebrow" lang="en">About</p><h2 id="about-title">把观察变成<br>清晰的体验</h2>
+          <svg class="sunshine" viewBox="0 0 124 124" aria-hidden="true">
+            <path fill="#ffdd48" stroke="#191919" stroke-width="3" stroke-linejoin="round" d="M63 3L73 22L93 10L94 33L118 33L105 53L122 64L103 75L114 96L91 95L89 115L71 105L60 122L49 104L29 114L30 93L7 92L19 73L2 61L21 49L11 29L33 31L34 8L52 21Z"/>
+            <g fill="#191919">
+              <ellipse cx="47" cy="52" rx="5.5" ry="11"/>
+              <ellipse cx="75" cy="52" rx="5.5" ry="11"/>
+              <path d="M39 68Q60 97 84 67" fill="none" stroke="#191919" stroke-width="5" stroke-linecap="round"/>
+            </g>
+          </svg></div>
         <div class="profile-copy">
           <p>我正在积累产品设计、交互设计和视觉系统方面的实践。我在意设计是否回应真实需求，是否能让用户少犹豫一步。</p>
           <p>我的工作通常从用户、场景和信息结构开始，再通过流程、界面和视觉规则，把想法推进到可以被使用的状态。</p>
@@ -68,9 +166,9 @@
     <section id="direction" class="direction-section shell" aria-labelledby="direction-title">
       <div class="section-heading"><div><p class="eyebrow" lang="en">Design practice</p><h2 id="direction-title">设计方向</h2></div></div>
       <div class="direction-grid">
-        <article><h3>产品体验</h3><p>从需求分析、信息架构到任务流程，帮助用户更快理解并完成下一步。</p></article>
-        <article><h3>视觉系统</h3><p>用网格、比例、线条和组件建立可识别、可延展的视觉语言。</p></article>
-        <article><h3>持续学习</h3><p>在每个项目里记录判断依据，让设计过程能够被复盘和继续使用。</p></article>
+        <article><h3><svg viewBox="0 0 42 42" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"><path fill="#ff562a" d="M6 3L37 18L24 22L34 34L27 39L17 26L10 36Z"/></svg>产品体验</h3><p>从需求分析、信息架构到任务流程，帮助用户更快理解并完成下一步。</p></article>
+        <article><h3><svg viewBox="0 0 42 42" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"><circle cx="16" cy="17" r="13" fill="#ffdc40"/><rect x="16" y="15" width="22" height="22" rx="4" fill="#89acff"/></svg>视觉系统</h3><p>用网格、比例、线条和组件建立可识别、可延展的视觉语言。</p></article>
+        <article><h3><svg viewBox="0 0 42 42" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"><path fill="#ffdb44" d="M6 35Q1 7 37 4Q42 37 6 35Z"/><path d="M4 39L26 16M16 27L15 18M16 27L24 26"/></svg>持续学习</h3><p>在每个项目里记录判断依据，让设计过程能够被复盘和继续使用。</p></article>
       </div>
     </section>
   </main>

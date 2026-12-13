@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="蹦动 BOUNCE 是一款结合虚拟健身房与伙伴陪练的居家运动应用。">
+  <title>蹦动 BOUNCE｜邓康杰</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="case-page bounce-page">
+  <a class="skip-link" href="#case-title">跳至正文</a>
+  <header class="site-header">
+    <div class="site-header-inner shell">
+      <a class="brand" href="index.html" aria-label="邓康杰，返回首页">
+        <span class="monogram" aria-hidden="true">DK<span>.</span></span>
+        <strong>邓康杰</strong>
+      </a>
+      <nav id="site-nav" class="site-nav" aria-label="主导航">
+        <a href="index.html#works">作品</a>
+        <a href="index.html#about">关于</a>
+        <a href="index.html#direction">方向</a>
+      </nav>
+      <div class="header-actions">
+        <a class="header-contact" href="index.html#contact">联系 <span aria-hidden="true">↗</span></a>
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="导航菜单"><span></span><span></span></button>
+      </div>
+    </div>
+  </header>
+
+  <main class="case-shell shell">
+    <nav class="case-rail" aria-label="本页目录">
+      <a class="back-link" href="index.html#works"><span aria-hidden="true">←</span> 全部作品</a>
+      <ol>
+        <li><a href="#overview" data-spy>概览</a></li>
+        <li><a href="#routine" data-spy>组合</a></li>
+        <li><a href="#plan" data-spy>计划</a></li>
+        <li><a href="#log" data-spy>日志</a></li>
+        <li><a href="#demo" data-spy>演示</a></li>
+      </ol>
+      <div class="reading-progress" aria-hidden="true"></div>
+    </nav>
+    <article class="case-study" aria-labelledby="case-title">
+      <header class="case-top">
+        <div>
+          <p class="eyebrow">交互设计 · 三人课程项目</p>
+          <h1 id="case-title" tabindex="-1">蹦动 <span lang="en">BOUNCE</span></h1>
+          <p class="case-lead">每完成一次居家训练，就离新器材和新伙伴更近一步。</p>
+          <a class="primary-link" href="#demo"><span aria-hidden="true">▶</span> 看原型演示</a>
+        </div>
+        <img class="case-illustration" src="assets/bounce/friends.png" alt="小蹦和跳绳兔一起运动" width="1254" height="1254">
+      </header>
+
+      <section id="overview" class="case-section overview">
+        <div class="editorial">
+          <div><p class="eyebrow">设计起点</p><h2>今天练什么？<br>下次还想回来吗？</h2></div>
+          <div>
+            <p>我对照了 Nike Training Club 的课程、Apple Watch 的活动圆环和 Finch 的成长奖励，把居家训练拆成三个问题：如何快速开始、如何跟上节奏、如何看到积累。</p>
+            <p>团队把今日训练放到健身房首页。跟练时，动作、组次和倒计时集中展示。训练结束后，用户可以回看记录，用积累的活力星布置健身房。</p>
+            <p class="role"><strong>我负责的部分</strong>前期竞品调研与场景分析，后期优化训练组合、计划提醒与训练日志。课程跟练、伙伴和场地设计由团队其他成员负责。</p>
+          </div>
+        </div>
+        <div class="screen-sequence case-gallery">
+          <figure><img src="assets/bounce/gym.png" alt="从今日安排开始" width="390" height="844" loading="lazy"><figcaption>从今日安排开始</figcaption></figure>
+          <figure><img src="assets/bounce/discover.png" alt="按场景选课" width="390" height="844" loading="lazy"><figcaption>按场景选课</figcaption></figure>
+          <figure><img src="assets/bounce/training.png" alt="查看动作与组次" width="390" height="844" loading="lazy"><figcaption>查看动作与组次</figcaption></figure>
+          <figure><img src="assets/bounce/break.png" alt="预览下一组" width="390" height="844" loading="lazy"><figcaption>预览下一组</figcaption></figure>
+        </div>
+      </section>
+
+      <section id="routine" class="case-section split-story">
+        <div class="story-copy">
+          <p class="eyebrow">训练组合</p>
+          <h2>多加两个动作，<br>要多留几分钟？</h2>
+          <p>我把动作数和预计用时放在组合名称下方。调整顺序、增删动作时，用户可以随时判断这套训练能否放进今天的空闲时间。</p>
+          <p>以“午间活力组合”为例，加入两个动作后，预计用时从约 12 分钟增加到约 15 分钟。</p>
+        </div>
+        <div class="comparison">
+          <div class="choice-bar" role="group" aria-label="切换训练组合版本" hidden>
+            <button type="button" aria-pressed="true">原组合</button>
+            <button type="button" aria-pressed="false">添加动作后</button>
+          </div>
+          <div class="case-gallery" aria-live="polite">
+            <figure>
+              <img src="assets/bounce/routine.png" alt="原组合" width="390" height="844" loading="lazy">
+              <figcaption>6 个动作，约 12 分钟</figcaption>
+            </figure>
+            <figure>
+              <img src="assets/bounce/routine-more.png" alt="添加动作后" width="390" height="844" loading="lazy">
+              <figcaption>8 个动作，约 15 分钟</figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <section id="plan" class="case-section split-story reverse">
+        <div class="story-copy">
+          <p class="eyebrow">训练计划</p>
+          <h2>把“练什么”和<br>“什么时候练”分开</h2>
+          <p>一套组合可以反复用。安排计划时，先选已有组合或推荐课程，再决定日期、频率、提醒和陪练。</p>
+          <p>选择每周重复时，页面才需要展示星期选项。保存前，底部的安排确认区把选择汇总成一句话，便于核对。</p>
+        </div>
+        <div class="comparison">
+          <div class="choice-bar" role="group" aria-label="切换计划重复方式" hidden>
+            <button type="button" aria-pressed="true">每周</button>
+            <button type="button" aria-pressed="false">每天</button>
+            <button type="button" aria-pressed="false">仅一次</button>
+          </div>
+          <div class="case-gallery" aria-live="polite">
+            <figure>
+              <img src="assets/bounce/plan.png" alt="每周" width="390" height="844" loading="lazy">
+              <figcaption>每周重复，可多选训练日</figcaption>
+            </figure>
+            <figure>
+              <img src="assets/bounce/plan-daily.png" alt="每天" width="390" height="844" loading="lazy">
+              <figcaption>每天重复，设置生效区间</figcaption>
+            </figure>
+            <figure>
+              <img src="assets/bounce/plan-once.png" alt="仅一次" width="390" height="844" loading="lazy">
+              <figcaption>只安排一次训练</figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <section id="log" class="case-section">
+        <div class="editorial">
+          <div><p class="eyebrow">训练日志</p><h2>只练了一部分，<br>也值得记下来</h2></div>
+          <div><p>训练提前结束时，结算页保留实际时长和动作数，并说明本次没有计入完整训练次数。日志中也会标明“提前结束”，方便回看。</p>
+          <p>完整记录可以展开到每个动作。想重复这次训练时，从详情页点“再练一次”，就能回到训练准备页。</p></div>
+        </div>
+        <div class="log-compare">
+          <div class="comparison">
+            <div class="choice-bar" role="group" aria-label="查看训练日志状态" hidden>
+              <button type="button" aria-pressed="false">首次使用</button>
+              <button type="button" aria-pressed="true">部分完成</button>
+              <button type="button" aria-pressed="false">完整训练</button>
+              <button type="button" aria-pressed="false">记录详情</button>
+              <button type="button" aria-pressed="false">再练一次</button>
+            </div>
+            <div class="case-gallery" aria-live="polite">
+              <figure>
+                <img src="assets/bounce/log-empty.png" alt="首次使用" width="390" height="844" loading="lazy">
+                <figcaption>首次使用，说明记录会在训练后出现。</figcaption>
+              </figure>
+              <figure>
+                <img src="assets/bounce/log-early.png" alt="部分完成" width="390" height="844" loading="lazy">
+                <figcaption>提前结束的训练也会出现在日历中。</figcaption>
+              </figure>
+              <figure>
+                <img src="assets/bounce/log.png" alt="完整训练" width="390" height="844" loading="lazy">
+                <figcaption>按日期回看已完成的训练。</figcaption>
+              </figure>
+              <figure>
+                <img src="assets/bounce/log-detail.png" alt="记录详情" width="390" height="844" loading="lazy">
+                <figcaption>查看时长、陪练和动作明细。</figcaption>
+              </figure>
+              <figure>
+                <img src="assets/bounce/ready.png" alt="再练一次" width="390" height="844" loading="lazy">
+                <figcaption>复用记录中的训练内容，再次选择陪练。</figcaption>
+              </figure>
+            </div>
+          </div>
+          <figure class="early-result case-gallery"><img src="assets/bounce/saved.png" width="390" height="844" alt="提前结束训练的结算页面" loading="lazy"><figcaption>提前结束后，保存已完成的 1 个动作</figcaption></figure>
+        </div>
+      </section>
+
+      <section id="demo" class="case-section demo-section">
+        <div class="story-copy">
+          <p class="eyebrow">交互原型 · 36 秒</p>
+          <h2>安排下一次训练</h2>
+          <p>从近期安排进入编辑页，切换训练内容、调整重复日与提醒，再选择默认陪练，确认保存。</p>
+          <img class="demo-art" src="assets/bounce/calendar.png" width="1254" height="1254" alt="" loading="lazy">
+        </div>
+        <video aria-label="训练计划编辑与保存的无声原型演示" controls playsinline muted preload="none" poster="assets/bounce/plan.png" width="370" height="848" src="assets/bounce/plan-demo.mp4"></video>
+      </section>
+
+      <footer id="next" class="case-footer">
+        <a href="movie.html" class="next-case">
+          <span><small>下一项作品 · 产品体验</small><strong>电影盒子</strong></span>
+          <span class="circle-arrow" aria-hidden="true">↗</span>
+        </a>
+        <nav class="project-dock" aria-label="作品切换">
+          <a href="bounce.html" aria-current="page">蹦动 BOUNCE</a>
+          <a href="movie.html">电影盒子</a>
+          <a href="icons.html">未来家居图标</a>
+        </nav>
+      </footer>
+    </article>
+  </main>
+  <dialog class="lightbox" aria-label="图片预览">
+    <div class="viewer-tools">
+      <p></p>
+      <button class="viewer-scale" type="button" aria-pressed="false">放大</button>
+      <button class="lightbox-close" type="button" aria-label="关闭图片预览">×</button>
+    </div>
+    <div class="viewer-stage" tabindex="0" aria-label="图片区域，放大后可滚动查看"><img alt=""></div>
+  </dialog>
+  <script src="projects.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

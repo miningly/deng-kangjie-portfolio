@@ -1,53 +1,57 @@
 <!doctype html>
 <html lang="zh-CN">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="电影发现与决策平台设计项目。">
-  <title>电影盒子｜邓康杰</title>
-  <link rel="stylesheet" href="styles.css">
-</head>
-<body class="case-page movie-page">
-  <a class="skip-link" href="#case-title">跳至正文</a>
-  <header class="site-header">
-    <div class="site-header-inner shell">
-      <a class="brand" href="index.html" aria-label="邓康杰，返回首页"><span class="brand-mark" aria-hidden="true">DK</span><strong>邓康杰</strong></a>
-      <nav id="site-nav" class="site-nav" aria-label="主导航">
-        <a href="index.html#works">作品</a>
-        <a href="index.html#about">关于</a>
-        <a href="index.html#direction">方向</a>
-      </nav>
-      <div class="header-actions">
-        <a class="header-contact" href="index.html#contact">联系 <span aria-hidden="true">↗</span></a>
-        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">菜单</button>
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="电影发现与决策平台设计项目。">
+    <title>电影盒子｜邓康杰</title>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body class="case-page movie-page">
+    <a class="skip-link" href="#case-title">跳至正文</a>
+    <header class="site-header">
+      <div class="site-header-inner shell">
+        <a class="brand" href="index.html" aria-label="邓康杰，返回首页">
+          <span class="monogram" aria-hidden="true">DK<span>.</span></span>
+          <strong>邓康杰</strong>
+        </a>
+        <nav id="site-nav" class="site-nav" aria-label="主导航">
+          <a href="index.html#works">作品</a>
+          <a href="index.html#about">关于</a>
+          <a href="index.html#direction">方向</a>
+        </nav>
+        <div class="header-actions">
+          <a class="header-contact" href="index.html#contact">联系 <span aria-hidden="true">↗</span></a>
+          <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="导航菜单"><span></span><span></span></button>
+        </div>
       </div>
-    </div>
-  </header>
+    </header>
 
-  <main class="case-shell shell">
-    <a class="back-link" href="index.html#works"><span aria-hidden="true">←</span> 全部作品</a>
-    <div class="case-layout">
+    <main class="case-shell shell">
       <nav class="case-rail" aria-label="本页目录">
-        <p>本页目录</p>
+        <a class="back-link" href="index.html#works"><span aria-hidden="true">←</span> 全部作品</a>
         <ol>
-          <li><a href="#s1" data-spy>从“片荒”开始</a></li>
-          <li><a href="#s2" data-spy>比较三种方案</a></li>
-          <li><a href="#s3" data-spy>梳理观影路径</a></li>
-          <li><a href="#next" data-spy>另一项作品</a></li>
+          <li><a href="#overview" data-spy>总览</a></li>
+          <li><a href="#s1" data-spy>需求</a></li>
+          <li><a href="#s2" data-spy>方案</a></li>
+          <li><a href="#s3" data-spy>流程</a></li>
         </ol>
+        <div class="reading-progress" aria-hidden="true"></div>
       </nav>
-
       <article class="case-study" aria-labelledby="case-title">
         <header class="case-top">
-          <p class="eyebrow case-kicker">产品体验 <span aria-hidden="true"></span> 2026 年</p>
-          <h1 id="case-title" tabindex="-1">电影盒子</h1>
-          <p class="case-concept">电影发现与决策平台</p>
-          <p class="case-lead">为爱分享、想快速选片的年轻人设计电影平台，整合轻社交、个性化推荐和观影入口。</p>
-          <ul class="case-tags"><li>20 岁左右的大学生</li><li>院线新片与经典老片</li><li>发现、判断与观看</li></ul>
+          <div>
+            <p class="eyebrow">产品体验 · 2026 年</p>
+            <h1 id="case-title" tabindex="-1">电影盒子</h1>
+            <p class="case-concept">电影发现与决策平台</p>
+            <p class="case-lead">从朋友的一句推荐出发，看影评、收藏影片，再决定去影院还是在线上看。</p>
+            <ul class="case-tags"><li>20 岁左右的大学生</li><li>院线新片与经典老片</li><li>发现、判断与观看</li></ul>
+          </div>
+          <div class="project-preview preview-movie" data-art="movie" aria-hidden="true"></div>
         </header>
 
-        <figure class="case-cover case-gallery">
-          <img src="assets/movie/overview.webp" alt="电影盒子多页面原型总览" width="11535" height="6984" fetchpriority="high">
+        <figure id="overview" class="case-cover case-gallery">
+          <img src="assets/movie/overview.webp" alt="电影盒子多页面原型总览" width="2600" height="1574" fetchpriority="high">
           <figcaption>电影盒子界面总览</figcaption>
         </figure>
 
@@ -63,49 +67,73 @@
           <h2>从“片荒”开始</h2>
           <p>用户面对院线新片、经典老片和不同平台的信息时，往往需要反复比较。现有平台各自解决评分、购票或播放，却很少把发现、判断和观看连接起来。</p>
           <div class="split-images case-gallery">
-              <figure><img src="assets/movie/feed-alt.webp" alt="电影盒子信息流方案" loading="lazy" decoding="async"><figcaption>从真实分享中发现电影</figcaption></figure>
-              <figure><img src="assets/movie/detail.webp" alt="电影盒子电影详情页" loading="lazy" decoding="async"><figcaption>在详情页判断影片是否值得看</figcaption></figure>
-            </div>
+            <figure><img src="assets/movie/feed-alt.webp" alt="电影盒子信息流方案" loading="lazy" decoding="async"><figcaption>从真实分享中发现电影</figcaption></figure>
+            <figure><img src="assets/movie/detail.webp" alt="电影盒子电影详情页" loading="lazy" decoding="async"><figcaption>在详情页判断影片是否值得看</figcaption></figure>
+          </div>
         </section>
 
         <section id="s2" class="case-section">
-          <h2>三种方案，最后选择分享种草流</h2>
+          <h2>选片从哪里开始？</h2>
           <p>我探索了分享种草流、推荐导向流和沉浸信息流。最终选择分享种草流，因为它更贴近年轻用户通过短句、片段和朋友推荐发现电影的习惯。</p>
+          <div class="comparison">
+            <div class="choice-bar" role="group" aria-label="切换低保真方案" hidden>
+              <button type="button" aria-pressed="true">分享种草流</button>
+              <button type="button" aria-pressed="false">推荐导向流</button>
+              <button type="button" aria-pressed="false">沉浸信息流</button>
+            </div>
+            <div class="case-gallery" aria-live="polite">
+              <figure>
+                <img src="assets/movie/concept-1.png" alt="分享种草流" width="4261" height="2800" loading="lazy">
+                <figcaption>从他人的真实分享进入详情，查看简介与演职人员。</figcaption>
+              </figure>
+              <figure>
+                <img src="assets/movie/concept-2.png" alt="推荐导向流" width="4261" height="2800" loading="lazy">
+                <figcaption>从正在热映和个性化推荐进入，按类型浏览。</figcaption>
+              </figure>
+              <figure>
+                <img src="assets/movie/concept-3.png" alt="沉浸信息流" width="4261" height="2800" loading="lazy">
+                <figcaption>突出单部影片的画面，让用户逐张浏览。</figcaption>
+              </figure>
+            </div>
+          </div>
           <ol class="process-strip" aria-label="观影决策流程">
-              <li>分享</li><li>了解</li><li>收藏</li><li>观看</li>
-            </ol>
+            <li>分享</li><li>了解</li><li>收藏</li><li>观看</li>
+          </ol>
         </section>
 
         <section id="s3" class="case-section">
           <h2>把主要任务串起来</h2>
           <p>核心路径是浏览推荐、阅读分享、查看影片、加入想看，再根据影片信息选择购票或线上观看。界面设计围绕这条路径逐步收敛。</p>
           <div class="phone-grid case-gallery">
-              <figure><img src="assets/movie/hot.webp" alt="电影盒子热点页面" loading="lazy" decoding="async"><figcaption>热点</figcaption></figure>
-              <figure><img src="assets/movie/library.webp" alt="电影盒子影库页面" loading="lazy" decoding="async"><figcaption>影库</figcaption></figure>
-              <figure><img src="assets/movie/profile.webp" alt="电影盒子个人页面" loading="lazy" decoding="async"><figcaption>个人</figcaption></figure>
-              <figure><img src="assets/movie/post.webp" alt="电影盒子发布页面" loading="lazy" decoding="async"><figcaption>发布</figcaption></figure>
-            </div>
+            <figure><img src="assets/movie/hot.webp" alt="电影盒子热点页面" loading="lazy" decoding="async"><figcaption>热点</figcaption></figure>
+            <figure><img src="assets/movie/library.webp" alt="电影盒子影库页面" loading="lazy" decoding="async"><figcaption>影库</figcaption></figure>
+            <figure><img src="assets/movie/profile.webp" alt="电影盒子个人页面" loading="lazy" decoding="async"><figcaption>个人</figcaption></figure>
+            <figure><img src="assets/movie/post.webp" alt="电影盒子发布页面" loading="lazy" decoding="async"><figcaption>发布</figcaption></figure>
+          </div>
         </section>
 
         <footer id="next" class="case-footer">
-          <a href="icons.html">
-            <span><small>视觉系统</small><strong>未来家居图标</strong></span>
+          <a href="icons.html" class="next-case">
+            <span><small>下一项作品 · 视觉系统</small><strong>未来家居图标</strong></span>
             <span class="circle-arrow" aria-hidden="true">↗</span>
           </a>
+          <nav class="project-dock" aria-label="作品切换">
+            <a href="bounce.html">蹦动 BOUNCE</a>
+            <a href="movie.html" aria-current="page">电影盒子</a>
+            <a href="icons.html">未来家居图标</a>
+          </nav>
         </footer>
       </article>
-    </div>
-  </main>
-
-  <nav class="project-dock" aria-label="作品切换">
-    <a href="movie.html" aria-current="page">电影盒子</a>
-    <a href="icons.html">未来家居图标</a>
-  </nav>
-
-  <dialog class="lightbox" aria-label="图片预览">
-    <button type="button" class="lightbox-close" aria-label="关闭图片预览">×</button>
-    <img alt="">
-  </dialog>
-  <script src="script.js"></script>
-</body>
+    </main>
+    <dialog class="lightbox" aria-label="图片预览">
+      <div class="viewer-tools">
+        <p></p>
+        <button class="viewer-scale" type="button" aria-pressed="false">放大</button>
+        <button class="lightbox-close" type="button" aria-label="关闭图片预览">×</button>
+      </div>
+      <div class="viewer-stage" tabindex="0" aria-label="图片区域，放大后可滚动查看"><img alt=""></div>
+    </dialog>
+    <script src="projects.js"></script>
+    <script src="script.js"></script>
+  </body>
 </html>

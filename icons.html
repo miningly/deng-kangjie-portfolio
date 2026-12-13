@@ -1,51 +1,55 @@
 <!doctype html>
 <html lang="zh-CN">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="面向居家活动的智能家居图标系统设计项目。">
-  <title>未来家居图标｜邓康杰</title>
-  <link rel="stylesheet" href="styles.css">
-</head>
-<body class="case-page icons-page">
-  <a class="skip-link" href="#case-title">跳至正文</a>
-  <header class="site-header">
-    <div class="site-header-inner shell">
-      <a class="brand" href="index.html" aria-label="邓康杰，返回首页"><span class="brand-mark" aria-hidden="true">DK</span><strong>邓康杰</strong></a>
-      <nav id="site-nav" class="site-nav" aria-label="主导航">
-        <a href="index.html#works">作品</a>
-        <a href="index.html#about">关于</a>
-        <a href="index.html#direction">方向</a>
-      </nav>
-      <div class="header-actions">
-        <a class="header-contact" href="index.html#contact">联系 <span aria-hidden="true">↗</span></a>
-        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">菜单</button>
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="面向居家活动的智能家居图标系统设计项目。">
+    <title>未来家居图标｜邓康杰</title>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body class="case-page icons-page">
+    <a class="skip-link" href="#case-title">跳至正文</a>
+    <header class="site-header">
+      <div class="site-header-inner shell">
+        <a class="brand" href="index.html" aria-label="邓康杰，返回首页">
+          <span class="monogram" aria-hidden="true">DK<span>.</span></span>
+          <strong>邓康杰</strong>
+        </a>
+        <nav id="site-nav" class="site-nav" aria-label="主导航">
+          <a href="index.html#works">作品</a>
+          <a href="index.html#about">关于</a>
+          <a href="index.html#direction">方向</a>
+        </nav>
+        <div class="header-actions">
+          <a class="header-contact" href="index.html#contact">联系 <span aria-hidden="true">↗</span></a>
+          <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="导航菜单"><span></span><span></span></button>
+        </div>
       </div>
-    </div>
-  </header>
+    </header>
 
-  <main class="case-shell shell">
-    <a class="back-link" href="index.html#works"><span aria-hidden="true">←</span> 全部作品</a>
-    <div class="case-layout">
+    <main class="case-shell shell">
       <nav class="case-rail" aria-label="本页目录">
-        <p>本页目录</p>
+        <a class="back-link" href="index.html#works"><span aria-hidden="true">←</span> 全部作品</a>
         <ol>
-          <li><a href="#s1" data-spy>提炼图形</a></li>
-          <li><a href="#s2" data-spy>规则与扩展</a></li>
-          <li><a href="#next" data-spy>另一项作品</a></li>
+          <li><a href="#overview" data-spy>总览</a></li>
+          <li><a href="#s1" data-spy>图形</a></li>
+          <li><a href="#s2" data-spy>应用</a></li>
         </ol>
+        <div class="reading-progress" aria-hidden="true"></div>
       </nav>
-
       <article class="case-study" aria-labelledby="case-title">
         <header class="case-top">
-          <p class="eyebrow case-kicker">视觉系统 <span aria-hidden="true"></span> 2026 年</p>
-          <h1 id="case-title" tabindex="-1">未来家居图标</h1>
-          <p class="case-concept">智能家居活动图标</p>
-          <p class="case-lead">为家庭活动和智能设备状态建立一套易识别、可扩展的单色线性图标语言。</p>
-          <ul class="case-tags"><li>3～8 人同住的家庭</li><li>老人和孩子</li><li>人物、动作与空间</li></ul>
+          <div>
+            <p class="eyebrow">视觉系统 · 2026 年</p>
+            <h1 id="case-title" tabindex="-1">未来家居图标</h1>
+            <p class="case-concept">智能家居活动图标</p>
+            <p class="case-lead">为家庭活动和智能设备状态建立一套易识别、可扩展的单色线性图标语言。</p>
+            <ul class="case-tags"><li>3～8 人同住的家庭</li><li>老人和孩子</li><li>人物、动作与空间</li></ul>
+          </div>
+          <div class="project-preview preview-icons" data-art="icons" aria-hidden="true"></div>
         </header>
 
-        <figure class="case-cover icon-cover">
+        <figure id="overview" class="case-cover icon-cover">
           <div class="icon-wall case-gallery">
             <figure><img src="assets/icons/TJ-1.png" alt="浴缸图标" loading="lazy" decoding="async"><figcaption>沐浴</figcaption></figure>
             <figure><img src="assets/icons/TJ-2.png" alt="烹饪图标" loading="lazy" decoding="async"><figcaption>烹饪</figcaption></figure>
@@ -79,58 +83,74 @@
           <h2>从活动语义提炼图形</h2>
           <p>先拆分家庭、人物、设备和动作四类元素，再组合成沐浴、烹饪、观影、清洁、睡眠和运动等场景。图标重点回答“人在做什么”，也让物品成为空间状态的提示。</p>
           <dl class="semantic-grid">
-              <div><dt>家庭</dt><dd>空间与归属</dd></div>
-              <div><dt>人物</dt><dd>谁在场</dd></div>
-              <div><dt>动作</dt><dd>正在做什么</dd></div>
-              <div><dt>物品</dt><dd>状态提示</dd></div>
-            </dl>
-            <div class="icon-row case-gallery">
-              <figure><img src="assets/icons/TJ-10.png" alt="居家图标" loading="lazy" decoding="async"><figcaption>家庭</figcaption></figure>
-              <figure><img src="assets/icons/TJ-9.png" alt="家庭成员图标" loading="lazy" decoding="async"><figcaption>人物</figcaption></figure>
-              <figure><img src="assets/icons/TJ-3.png" alt="观影图标" loading="lazy" decoding="async"><figcaption>活动</figcaption></figure>
-            </div>
+            <div><dt>家庭</dt><dd>空间与归属</dd></div>
+            <div><dt>人物</dt><dd>谁在场</dd></div>
+            <div><dt>动作</dt><dd>正在做什么</dd></div>
+            <div><dt>物品</dt><dd>状态提示</dd></div>
+          </dl>
+          <div class="icon-row case-gallery">
+            <figure><img src="assets/icons/TJ-10.png" alt="居家图标" loading="lazy" decoding="async"><figcaption>家庭</figcaption></figure>
+            <figure><img src="assets/icons/TJ-9.png" alt="家庭成员图标" loading="lazy" decoding="async"><figcaption>人物</figcaption></figure>
+            <figure><img src="assets/icons/TJ-3.png" alt="观影图标" loading="lazy" decoding="async"><figcaption>活动</figcaption></figure>
+          </div>
         </section>
 
         <section id="s2" class="case-section">
-          <h2>在应用界面验证图标规范</h2>
+          <h2>从网格到控制面板</h2>
           <p>统一网格、线宽、端点和圆角后，图标可以扩展到更多设备和家庭模式，也能用于应用的卡片、控制面板和状态提示。</p>
           <ul class="spec-list">
-              <li>画布为 24 × 24，内容位于 20 × 20 的安全区内。</li>
-              <li>线宽为 1 px，使用圆头端点和圆角连接。</li>
-              <li>采用单色，保证不同状态下的识别稳定性。</li>
-            </ul>
-            <figure class="icon-application">
-              <div class="fake-ui" lang="en">
-                <span>Home</span><strong>Good evening</strong>
-                <div class="fake-icons case-gallery" lang="zh-CN">
-                  <img src="assets/icons/TJ-5.png" alt="睡眠图标" loading="lazy" decoding="async">
-                  <img src="assets/icons/TJ-4.png" alt="清洁图标" loading="lazy" decoding="async">
-                  <img src="assets/icons/TJ-2.png" alt="烹饪图标" loading="lazy" decoding="async">
-                </div>
+            <li>画布为 24 × 24，内容位于 20 × 20 的安全区内。</li>
+            <li>线宽为 1 px，使用圆头端点和圆角连接。</li>
+            <li>采用单色，保证不同状态下的识别稳定性。</li>
+          </ul>
+          <div class="size-study">
+            <div class="grid-demo"><img src="assets/icons/TJ-10.png" width="512" height="512" alt="居家图标与网格参考"></div>
+            <div>
+              <h3>缩小后还能认出什么？</h3>
+              <p>同一个居家图标，分别放在状态栏、列表和功能入口的常见尺寸下观察。</p>
+              <div class="size-row">
+                <figure><img src="assets/icons/TJ-10.png" width="16" height="16" alt=""><figcaption>16 px</figcaption></figure>
+                <figure><img src="assets/icons/TJ-10.png" width="24" height="24" alt=""><figcaption>24 px</figcaption></figure>
+                <figure><img src="assets/icons/TJ-10.png" width="32" height="32" alt=""><figcaption>32 px</figcaption></figure>
+                <figure><img src="assets/icons/TJ-10.png" width="48" height="48" alt=""><figcaption>48 px</figcaption></figure>
               </div>
-              <figcaption>智能家居控制面板应用示意</figcaption>
-            </figure>
+            </div>
+          </div>
+          <figure class="icon-application">
+            <div class="fake-ui">
+              <strong>晚间模式</strong>
+              <div class="fake-icons case-gallery">
+                <figure><img src="assets/icons/TJ-5.png" alt="睡眠图标" loading="lazy"><figcaption>卧室休息</figcaption></figure>
+                <figure><img src="assets/icons/TJ-4.png" alt="清洁图标" loading="lazy"><figcaption>客厅清洁</figcaption></figure>
+                <figure><img src="assets/icons/TJ-2.png" alt="烹饪图标" loading="lazy"><figcaption>厨房烹饪</figcaption></figure>
+              </div>
+            </div>
+            <figcaption>智能家居控制面板应用示意</figcaption>
+          </figure>
         </section>
 
         <footer id="next" class="case-footer">
-          <a href="movie.html">
-            <span><small>产品体验</small><strong>电影盒子</strong></span>
+          <a href="bounce.html" class="next-case">
+            <span><small>下一项作品 · 交互设计</small><strong>蹦动 BOUNCE</strong></span>
             <span class="circle-arrow" aria-hidden="true">↗</span>
           </a>
+          <nav class="project-dock" aria-label="作品切换">
+            <a href="bounce.html">蹦动 BOUNCE</a>
+            <a href="movie.html">电影盒子</a>
+            <a href="icons.html" aria-current="page">未来家居图标</a>
+          </nav>
         </footer>
       </article>
-    </div>
-  </main>
-
-  <nav class="project-dock" aria-label="作品切换">
-    <a href="movie.html">电影盒子</a>
-    <a href="icons.html" aria-current="page">未来家居图标</a>
-  </nav>
-
-  <dialog class="lightbox" aria-label="图片预览">
-    <button type="button" class="lightbox-close" aria-label="关闭图片预览">×</button>
-    <img alt="">
-  </dialog>
-  <script src="script.js"></script>
-</body>
+    </main>
+    <dialog class="lightbox" aria-label="图片预览">
+      <div class="viewer-tools">
+        <p></p>
+        <button class="viewer-scale" type="button" aria-pressed="false">放大</button>
+        <button class="lightbox-close" type="button" aria-label="关闭图片预览">×</button>
+      </div>
+      <div class="viewer-stage" tabindex="0" aria-label="图片区域，放大后可滚动查看"><img alt=""></div>
+    </dialog>
+    <script src="projects.js"></script>
+    <script src="script.js"></script>
+  </body>
 </html>

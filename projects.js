@@ -1,24 +1,43 @@
 const portfolioProjects = [
   {
+    id: 'bounce',
+    label: '交互设计',
+    title: '蹦动 BOUNCE',
+    description: '<span class="phrase">用每一次训练，</span><span class="phrase">搭建自己的健身房。</span>',
+    artwork: `
+      <div class="rings"></div>
+      <svg class="sprints" aria-hidden="true" viewBox="0 0 200 154" fill="none" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M63 67L6 74M53 83L25 88M60 97L9 111" stroke="#191919" stroke-width="4"/>
+        <path d="M66 6Q67 24 84 28Q66 29 60 49Q60 30 43 27Q62 24 66 6Z" fill="#fff" stroke="#191919" stroke-width="3"/>
+        <path d="M96 9l-4 10 5 -2 -2 10 10 -15 -5 1 4 -8Z" fill="#191919"/>
+      </svg>
+      <img class="phone gym" src="assets/bounce/gym.png" width="390" height="844" fetchpriority="high" alt="">
+      <img class="phone discover" src="assets/bounce/discover.png" width="390" height="844" fetchpriority="high" alt="">
+      <img class="runner" src="assets/bounce/runner.png" width="1254" height="1254" alt="">
+    `
+  },
+  {
     id: 'movie',
     label: '产品体验',
     title: '电影盒子',
-    description: '串联影片分享、场景推荐和观影入口，让年轻用户更快选片。',
-    preview: [
-      { src: 'assets/movie/detail.webp', alt: '' },
-      { src: 'assets/movie/feed.webp', alt: '电影盒子的推荐信息流' }
-    ]
+    description: '从朋友的一句推荐，找到下一部想看的电影。',
+    artwork: `
+      <div class="film-type">MOVIE<br>BOX</div>
+      <img class="phone detail" src="assets/movie/detail.webp" loading="lazy" alt="">
+      <img class="phone feed" src="assets/movie/feed.webp" loading="lazy" alt="">
+    `
   },
   {
     id: 'icons',
     label: '视觉系统',
     title: '未来家居图标',
-    description: '用人物、动作和空间表达居家活动，建立可扩展的图标系统。',
-    preview: [
-      { src: 'assets/icons/TJ-10.png', alt: '未来家居图标示例，包含家庭、观影、烹饪和阅读' },
-      { src: 'assets/icons/TJ-3.png', alt: '' },
-      { src: 'assets/icons/TJ-2.png', alt: '' },
-      { src: 'assets/icons/TJ-8.png', alt: '' }
-    ]
+    description: '用一组线性图标，描述家里正在发生的事。',
+    artwork: `
+      <div class="tiles">
+        ${[10, 3, 2, 8, 1, 5].map(number =>
+          `<img src="assets/icons/TJ-${number}.png" width="512" height="512" loading="lazy" alt="">`
+        ).join('')}
+      </div>
+    `
   }
 ];

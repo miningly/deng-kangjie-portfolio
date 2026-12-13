@@ -2,7 +2,7 @@ const menu = document.querySelector('.menu-toggle');
 const nav = document.querySelector('.site-nav');
 
 if (menu && nav) {
-  const mobileLayout = matchMedia('(max-width: 650px)');
+  const mobileLayout = matchMedia('(max-width: 700px)');
   const setMenuOpen = open => {
     nav.classList.toggle('open', open);
     menu.setAttribute('aria-expanded', String(open));
@@ -24,46 +24,130 @@ if (menu && nav) {
   mobileLayout.addEventListener('change', () => setMenuOpen(false));
 }
 
+const motionAllowed = matchMedia('(prefers-reduced-motion: no-preference)');
+const pal = document.querySelector('.pal');
+if (pal) {
+  const eyes = pal.querySelector('.eyes');
+  let reset;
+  pal.addEventListener('click', () => {
+    clearTimeout(reset);
+    pal.classList.add('happy');
+    reset = setTimeout(() => pal.classList.remove('happy'), 1100);
+  });
+
+  // Keep the pupils within the screen, even near the page edges.
+  let frame;
+  window.addEventListener('pointermove', event => {
+    if (!motionAllowed.matches || event.pointerType !== 'mouse' || frame) return;
+    frame = requestAnimationFrame(() => {
+      frame = null;
+      const box = pal.getBoundingClientRect();
+      if (box.bottom < 0) return;
+      const dx = event.clientX - box.left - box.width * .43;
+      const dy = event.clientY - box.top - box.height * .39;
+      const distance = Math.max(110, Math.hypot(dx, dy));
+      eyes.style.translate = (dx / distance * 14) + 'px ' + (dy / distance * 6) + 'px';
+    });
+  }, { passive: true });
+  document.documentElement.addEventListener('pointerleave', () => eyes.style.removeProperty('translate'));
+}
+
 const workList = document.querySelector('#work-entry-list');
-if (workList && typeof portfolioProjects !== 'undefined') {
+
+if (workList) {
   workList.innerHTML = portfolioProjects.map(project => `
-    <a class="work-entry-item" href="${project.id}.html" aria-labelledby="work-${project.id}" aria-describedby="summary-${project.id}">
-      <div class="project-preview preview-${project.id}">
-        ${project.preview.map(image => `<img src="${image.src}" alt="${image.alt}" loading="lazy" decoding="async">`).join('')}
-      </div>
+    <a class="work-entry-item work-${project.id}" href="${project.id}.html"
+       aria-labelledby="work-${project.id}" aria-describedby="summary-${project.id}">
+      <div class="project-preview preview-${project.id}" aria-hidden="true">${project.artwork}</div>
       <div class="project-copy">
-        <p class="project-label">${project.label}</p>
-        <h3 class="project-title" id="work-${project.id}">${project.title} <span class="circle-arrow" aria-hidden="true">↗</span></h3>
+        <span class="project-label">${project.label}</span>
+        <h3 id="work-${project.id}" class="project-title">
+          <span>${project.title}</span>
+          ${project.id === 'bounce' ? '<img src="assets/bounce/logo.png" width="1774" height="887" alt="">' : ''}
+        </h3>
         <p class="project-description" id="summary-${project.id}">${project.description}</p>
+        <span class="project-action">查看项目 <span aria-hidden="true">↗</span></span>
       </div>
     </a>
   `).join('');
-}
 
-const revealTargets = document.querySelectorAll(
-  '.section-heading > div, .work-entry-item, .profile-layout > div, .direction-grid article, .case-section > h2'
-);
+  const controls = document.querySelector('.view-controls');
+  const viewButtons = controls.querySelectorAll('button');
+  const setLayout = layout => {
+    workList.classList.toggle('list-mode', layout === 'list');
+    viewButtons.forEach(button => {
+      button.setAttribute('aria-pressed', String(button.dataset.layout === layout));
+    });
+  };
+  controls.hidden = false;
+  if (history.state?.workView) setLayout(history.state.workView);
+  viewButtons.forEach(button => button.addEventListener('click', () => {
+    const layout = button.dataset.layout;
+    setLayout(layout);
+    history.replaceState({ ...history.state, workView: layout }, '');
+  }));
 
-if (revealTargets.length && 'IntersectionObserver' in window) {
-  const motionAllowed = matchMedia('(prefers-reduced-motion: no-preference)');
-  const revealObserver = new IntersectionObserver(entries => {
-    for (const { isIntersecting, target } of entries) {
-      if (!isIntersecting) continue;
-
-      revealObserver.unobserve(target);
-      if (motionAllowed.matches) target.classList.add('reveal-in-view');
-    }
-  }, { rootMargin: '0px 0px -5% 0px' });
-
-  revealTargets.forEach(target => {
-    if (target.getBoundingClientRect().top >= window.innerHeight) revealObserver.observe(target);
+  const hover = matchMedia('(hover: hover) and (pointer: fine)');
+  workList.querySelectorAll('.work-entry-item').forEach(card => {
+    const art = card.querySelector('.project-preview');
+    card.addEventListener('pointermove', event => {
+      if (!hover.matches || !motionAllowed.matches || workList.classList.contains('list-mode')) return;
+      const bounds = card.getBoundingClientRect();
+      const x = (event.clientX - bounds.left) / bounds.width - 0.5;
+      const y = (event.clientY - bounds.top) / bounds.height - 0.5;
+      art.style.setProperty('--shift-x', `${x * 16}px`);
+      art.style.setProperty('--shift-y', `${y * 12}px`);
+    });
+    card.addEventListener('pointerleave', () => {
+      art.style.removeProperty('--shift-x');
+      art.style.removeProperty('--shift-y');
+    });
   });
 }
+
+document.querySelectorAll('[data-art]').forEach(container => {
+  const project = portfolioProjects.find(item => item.id === container.dataset.art);
+  if (project) container.innerHTML = project.artwork;
+});
+
+document.querySelectorAll('.comparison').forEach(group => {
+  const controls = group.querySelector('.choice-bar');
+  const choices = [...controls.querySelectorAll('button')];
+  const slides = group.querySelectorAll('figure');
+  const select = index => {
+    choices.forEach((button, i) => button.setAttribute('aria-pressed', String(i === index)));
+    slides.forEach((slide, i) => { slide.hidden = i !== index; });
+  };
+  controls.hidden = false;
+  choices.forEach((button, index) => button.addEventListener('click', () => select(index)));
+  const initial = choices.findIndex(button => button.getAttribute('aria-pressed') === 'true');
+  select(initial < 0 ? 0 : initial);
+});
 
 const lightbox = document.querySelector('.lightbox');
 if (lightbox && typeof lightbox.showModal === 'function') {
   const preview = lightbox.querySelector('img');
+  const stage = lightbox.querySelector('.viewer-stage');
+  const scale = lightbox.querySelector('.viewer-scale');
+  const caption = lightbox.querySelector('.viewer-tools p');
   let opener;
+
+  // Preserve the point under the pointer when switching to the detailed view.
+  const setZoom = (zoomed, x = 0.5, y = 0.5) => {
+    const fittedWidth = preview.clientWidth;
+    stage.classList.toggle('zoomed', zoomed);
+    scale.textContent = zoomed ? '适应窗口' : '放大';
+    scale.setAttribute('aria-pressed', String(zoomed));
+    if (zoomed) {
+      const width = Math.max(preview.naturalWidth, fittedWidth * 1.8);
+      preview.style.width = width + 'px';
+      stage.scrollLeft = stage.scrollWidth * x - stage.clientWidth / 2;
+      stage.scrollTop = stage.scrollHeight * y - stage.clientHeight / 2;
+    } else {
+      preview.style.removeProperty('width');
+      stage.scrollTo(0, 0);
+    }
+  };
 
   document.querySelectorAll('.case-gallery img').forEach(image => {
     const button = document.createElement('button');
@@ -76,13 +160,21 @@ if (lightbox && typeof lightbox.showModal === 'function') {
       opener = button;
       preview.src = image.currentSrc || image.src;
       preview.alt = image.alt;
+      caption.textContent = image.alt;
       lightbox.showModal();
+      setZoom(false);
     });
   });
-
+  scale.addEventListener('click', () => setZoom(!stage.classList.contains('zoomed')));
+  preview.addEventListener('click', event => {
+    const bounds = preview.getBoundingClientRect();
+    setZoom(!stage.classList.contains('zoomed'),
+      (event.clientX - bounds.left) / bounds.width,
+      (event.clientY - bounds.top) / bounds.height);
+  });
   lightbox.querySelector('.lightbox-close').addEventListener('click', () => lightbox.close());
-  lightbox.addEventListener('click', event => {
-    if (event.target === lightbox) lightbox.close();
+  stage.addEventListener('click', event => {
+    if (event.target === stage) lightbox.close();
   });
   lightbox.addEventListener('close', () => {
     preview.removeAttribute('src');
@@ -95,7 +187,7 @@ if (projectLinks.length > 1) {
   const activeIndex = projectLinks.findIndex(link => link.hasAttribute('aria-current'));
   document.addEventListener('keydown', event => {
     if (event.defaultPrevented || event.metaKey || event.ctrlKey || event.altKey || event.shiftKey ||
-        lightbox?.open || event.target.closest?.('a, button, input, textarea, select, [contenteditable]')) return;
+        lightbox?.open || event.target.closest?.('a, button, input, textarea, select, video, [contenteditable]')) return;
 
     const steps = { '[': -1, ']': 1, ArrowLeft: -1, ArrowRight: 1 };
     const step = steps[event.key];
@@ -108,43 +200,53 @@ if (projectLinks.length > 1) {
 
 const rail = document.querySelector('.case-rail');
 if (rail) {
-  const header = document.querySelector('.site-header');
-  const chapters = [...rail.querySelectorAll('[data-spy]')].map(link => ({
-    link,
-    section: document.getElementById(link.hash.slice(1))
-  })).filter(chapter => chapter.section);
-
+  const links = [...rail.querySelectorAll('[data-spy]')];
+  const sections = links.map(link => document.getElementById(link.hash.slice(1)));
+  const progress = rail.querySelector('.reading-progress');
   const updateChapter = () => {
-    const compact = matchMedia('(max-width: 900px)').matches;
-    const offset = header.offsetHeight + (compact ? rail.offsetHeight : 0) + 88;
-    const visible = chapters.filter(({ section }) => section.getBoundingClientRect().top <= offset);
-    const atBottom = window.scrollY > 0 &&
-      window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2;
-    const current = atBottom ? chapters.at(-1) : visible.at(-1);
-
-    chapters.forEach(chapter => {
-      if (chapter === current) {
-        chapter.link.setAttribute('aria-current', 'location');
+    const start = rail.getBoundingClientRect().bottom + 44;
+    const activeIndex = sections.findLastIndex(section => section.getBoundingClientRect().top <= start);
+    const scrollRange = document.documentElement.scrollHeight - innerHeight;
+    const ratio = scrollRange > 0 ? Math.min(1, Math.max(0, scrollY / scrollRange)) : 0;
+    progress.style.transform = `scaleX(${ratio})`;
+    links.forEach((link, index) => {
+      if (index === (ratio === 1 ? links.length - 1 : activeIndex)) {
+        link.setAttribute('aria-current', 'location');
       } else {
-        chapter.link.removeAttribute('aria-current');
+        link.removeAttribute('aria-current');
       }
     });
   };
 
-  let animationFrame = 0;
-  const scheduleChapterUpdate = () => {
-    if (animationFrame) return;
-    animationFrame = requestAnimationFrame(() => {
-      animationFrame = 0;
+  let scheduled = false;
+  const requestUpdate = () => {
+    if (scheduled) return;
+    scheduled = true;
+    requestAnimationFrame(() => {
+      scheduled = false;
       updateChapter();
     });
   };
-  window.addEventListener('scroll', scheduleChapterUpdate, { passive: true });
-  window.addEventListener('resize', scheduleChapterUpdate);
-  window.addEventListener('load', scheduleChapterUpdate, { once: true });
+  window.addEventListener('resize', requestUpdate);
+  window.addEventListener('scroll', requestUpdate, { passive: true });
   if ('ResizeObserver' in window) {
-    const layoutObserver = new ResizeObserver(scheduleChapterUpdate);
-    layoutObserver.observe(document.querySelector('.case-study'));
+    new ResizeObserver(requestUpdate).observe(document.querySelector('.case-study'));
   }
   updateChapter();
+}
+
+if ('IntersectionObserver' in window && motionAllowed.matches) {
+  const observer = new IntersectionObserver(entries => {
+    for (const { target, isIntersecting } of entries) {
+      if (!isIntersecting) continue;
+      target.classList.add('enter');
+      observer.unobserve(target);
+    }
+  });
+  const items = document.querySelectorAll(
+    '.work-entry-item:not(.work-bounce), .profile-layout, .direction-grid, .case-section, .case-insight, .case-footer'
+  );
+  items.forEach(item => {
+    if (item.getBoundingClientRect().top > innerHeight) observer.observe(item);
+  });
 }
