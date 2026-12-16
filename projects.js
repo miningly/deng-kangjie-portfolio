@@ -1,5 +1,17 @@
 const portfolioProjects = [
   {
+    id: 'shiji',
+    label: '交互设计 · Web 应用',
+    title: '食迹',
+    description: '<span class="phrase">沿着西湖找好店，</span><span class="phrase">把吃过的每一餐留在地图上。</span>',
+    artwork: `
+      <div class="lake-view"></div>
+      <img class="phone lake-phone" src="assets/shiji/chosen.png" width="780" height="1688" alt="">
+      <div class="dish-art noodles"></div>
+      <div class="dish-art buns"></div>
+    `
+  },
+  {
     id: 'bounce',
     label: '交互设计',
     title: '蹦动 BOUNCE',
@@ -18,9 +30,10 @@ const portfolioProjects = [
   },
   {
     id: 'movie',
+    compact: true,
     label: '产品体验',
     title: '电影盒子',
-    description: '从朋友的一句推荐，找到下一部想看的电影。',
+    description: '<span class="phrase">从朋友的一句推荐，</span><span class="phrase">找到下一部想看的电影。</span>',
     artwork: `
       <div class="film-type">MOVIE<br>BOX</div>
       <img class="phone detail" src="assets/movie/detail.webp" loading="lazy" alt="">
@@ -29,6 +42,7 @@ const portfolioProjects = [
   },
   {
     id: 'icons',
+    compact: true,
     label: '视觉系统',
     title: '未来家居图标',
     description: '用一组线性图标，描述家里正在发生的事。',

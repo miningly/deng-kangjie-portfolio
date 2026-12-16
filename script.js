@@ -56,7 +56,7 @@ const workList = document.querySelector('#work-entry-list');
 
 if (workList) {
   workList.innerHTML = portfolioProjects.map(project => `
-    <a class="work-entry-item work-${project.id}" href="${project.id}.html"
+    <a class="work-entry-item work-${project.id}${project.compact ? ' work-compact' : ' work-feature'}" href="${project.id}.html"
        aria-labelledby="work-${project.id}" aria-describedby="summary-${project.id}">
       <div class="project-preview preview-${project.id}" aria-hidden="true">${project.artwork}</div>
       <div class="project-copy">
@@ -66,13 +66,25 @@ if (workList) {
           ${project.id === 'bounce' ? '<img src="assets/bounce/logo.png" width="1774" height="887" alt="">' : ''}
         </h3>
         <p class="project-description" id="summary-${project.id}">${project.description}</p>
-        <span class="project-action">查看项目 <span aria-hidden="true">↗</span></span>
+        <span class="project-action" aria-hidden="true">
+          <span class="action-label">查看项目</span>
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M5 19 19 5M6 5h13v13"/>
+          </svg>
+        </span>
       </div>
     </a>
   `).join('');
 
+  const cards = [...workList.querySelectorAll('.work-entry-item')];
+  const hover = matchMedia('(hover: hover) and (pointer: fine)');
   const controls = document.querySelector('.view-controls');
   const viewButtons = controls.querySelectorAll('button');
+  const resetArt = card => {
+    const art = card.querySelector('.project-preview');
+    art.style.removeProperty('--shift-x');
+    art.style.removeProperty('--shift-y');
+  };
   const setLayout = layout => {
     workList.classList.toggle('list-mode', layout === 'list');
     viewButtons.forEach(button => {
@@ -81,27 +93,56 @@ if (workList) {
   };
   controls.hidden = false;
   if (history.state?.workView) setLayout(history.state.workView);
+
+  // Each card enters once per layout. Never hide content while waiting to scroll.
+  const animations = new Map();
+  const reveal = card => {
+    if (!motionAllowed.matches || !card.animate) return;
+    const animation = card.animate(
+      [{ opacity: .5, transform: 'translateY(12px)' }, { opacity: 1, transform: 'none' }],
+      { duration: 400, easing: 'cubic-bezier(.2,.78,.25,1)' }
+    );
+    animations.set(card, animation);
+    animation.onfinish = () => animations.delete(card);
+  };
+  const observer = 'IntersectionObserver' in window ? new IntersectionObserver(entries => {
+    for (const entry of entries) {
+      if (!entry.isIntersecting) continue;
+      observer.unobserve(entry.target);
+      reveal(entry.target);
+    }
+  }) : null;
+  const refreshCards = () => {
+    observer?.disconnect();
+    animations.forEach(animation => animation.cancel());
+    animations.clear();
+    cards.forEach(card => {
+      resetArt(card);
+      if (motionAllowed.matches) observer?.observe(card);
+    });
+  };
+  refreshCards();
+  motionAllowed.addEventListener('change', refreshCards);
   viewButtons.forEach(button => button.addEventListener('click', () => {
+    if (button.getAttribute('aria-pressed') === 'true') return;
     const layout = button.dataset.layout;
     setLayout(layout);
+    refreshCards();
     history.replaceState({ ...history.state, workView: layout }, '');
   }));
 
-  const hover = matchMedia('(hover: hover) and (pointer: fine)');
-  workList.querySelectorAll('.work-entry-item').forEach(card => {
+  cards.forEach(card => {
     const art = card.querySelector('.project-preview');
     card.addEventListener('pointermove', event => {
       if (!hover.matches || !motionAllowed.matches || workList.classList.contains('list-mode')) return;
       const bounds = card.getBoundingClientRect();
       const x = (event.clientX - bounds.left) / bounds.width - 0.5;
       const y = (event.clientY - bounds.top) / bounds.height - 0.5;
-      art.style.setProperty('--shift-x', `${x * 16}px`);
-      art.style.setProperty('--shift-y', `${y * 12}px`);
+      art.style.setProperty('--shift-x', (x * 12) + 'px');
+      art.style.setProperty('--shift-y', (y * 8) + 'px');
     });
-    card.addEventListener('pointerleave', () => {
-      art.style.removeProperty('--shift-x');
-      art.style.removeProperty('--shift-y');
-    });
+    card.addEventListener('pointerleave', () => resetArt(card));
+    card.addEventListener('pointercancel', () => resetArt(card));
   });
 }
 
@@ -244,7 +285,7 @@ if ('IntersectionObserver' in window && motionAllowed.matches) {
     }
   });
   const items = document.querySelectorAll(
-    '.work-entry-item:not(.work-bounce), .profile-layout, .direction-grid, .case-section, .case-insight, .case-footer'
+    '.profile-layout, .direction-grid, .case-section, .case-insight, .case-footer'
   );
   items.forEach(item => {
     if (item.getBoundingClientRect().top > innerHeight) observer.observe(item);

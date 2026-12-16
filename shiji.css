@@ -1,0 +1,190 @@
+@font-face {
+  font-family: "Lake Brush";
+  src: url("assets/shiji/brush.ttf") format("truetype");
+  font-display: swap;
+}
+
+.shiji-page {
+  --theme: #194c3b;
+  --tint: #d8f0df;
+  --soft: #edf4e9;
+}
+.lake-cover, .work-entry-list:not(.list-mode) .work-shiji {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border-radius: var(--round);
+  container-type: inline-size;
+  color: #143f34;
+  background: #f5f2da;
+}
+.preview-shiji {
+  background: radial-gradient(ellipse at 67% 20%, #fffff8 5%, transparent 70%),
+              linear-gradient(115deg, #f4edd2, #fffcf2 47%, #def0e8);
+}
+.lake-cover .preview-shiji {
+  position: absolute;
+  inset: 0;
+  aspect-ratio: auto;
+}
+.lake-view, .dish-art {
+  position: absolute;
+  background-image: url("assets/shiji/lake-guide.png");
+  background-repeat: no-repeat;
+  mix-blend-mode: multiply;
+}
+.lake-view {
+  width: 122%;
+  aspect-ratio: 3.68;
+  background-size: 100% auto;
+  mask-image: linear-gradient(90deg, transparent 29%, #0002 42%, black 62%);
+  right: 0;
+  top: 0;
+}
+.preview-shiji .lake-phone {
+  z-index: 1;
+  width: 21.6%;
+  right: 29%;
+  top: 8%;
+  rotate: 7deg;
+  border-color: #183e36;
+}
+.dish-art {
+  mix-blend-mode: normal;
+  aspect-ratio: 1.1;
+  background-size: 400% auto;
+  background-position: var(--col) 36.4%;
+  transition: translate .55s var(--ease), transform .6s var(--ease);
+  translate: var(--shift-x,0px) var(--shift-y,0px);
+}
+.noodles {
+  --col: 66.67%;
+  width: 17%;
+  right: 3.4%;
+  bottom: 1%;
+  clip-path: polygon(0 36%, 3% 25%, 10% 16%, 21% 10%, 34% 6%, 50% 4%, 65% 5%, 80% 9%, 91% 16%, 97% 26%, 99% 37%, 96% 51%, 87% 68%, 76% 86%, 63% 94%, 49% 97%, 34% 95%, 21% 87%, 12% 73%, 4% 53%);
+}
+.buns {
+  --col: 33.33%;
+  width: 12.5%;
+  right: 17.3%;
+  bottom: 0;
+  clip-path: ellipse(46% 48% at 50% 51%);
+}
+.lake-copy {
+  position: relative;
+  width: 48%;
+  min-height: 36cqw;
+  padding: 4.8% 0 4.8% 6.4%;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+}
+.lake-copy .project-label {
+  font-size: clamp(12px, 1.18cqw, 16px);
+  letter-spacing: .05em;
+}
+.lake-copy h1, .work-entry-list:not(.list-mode) .work-shiji .project-title {
+  display: flex;
+  align-items: center;
+  gap: .15em;
+  font: 400 8.5cqw/1.15 "Lake Brush", KaiTi, serif;
+  margin-left: -.05em;
+  letter-spacing: -.055em;
+}
+.lake-copy h1::after, .work-entry-list:not(.list-mode) .work-shiji .project-title::after {
+  content: "西湖寻味";
+  writing-mode: vertical-rl;
+  color: white;
+  background: #c43b1b;
+  border-radius: .28em;
+  padding: .35em .18em;
+  font: 600 .155em/1.18 KaiTi, serif;
+  letter-spacing: .08em;
+  rotate: 5deg;
+}
+.lake-copy .project-description {
+  font-size: clamp(16px, 1.65cqw, 23px);
+  font-weight: 600;
+  line-height: 1.6;
+  margin-block: 1cqw 2.4cqw;
+}
+.shiji-page .project-action {
+  background: #174a3b;
+  box-shadow: 3px 3px 0 #e6c882;
+}
+.list-mode .preview-shiji .lake-phone { width: 39%; top: 9%; right: 37%; }
+.list-mode .preview-shiji .lake-view { width: 175%; }
+.list-mode .noodles { width: 41%; right: 0; }
+.list-mode .buns { display: none; }
+.lake-compare { margin-top: 34px; padding: clamp(12px, 2vw, 24px); }
+.lake-compare img, .lake-memories img, .shiji-page .split-story img {
+  border-radius: 12px;
+  box-shadow: 0 10px 32px #12382913, 0 0 0 1px #1735220a;
+}
+.shiji-page .split-story .image-zoom { width: min(100%, 260px); }
+.lake-memories {
+  display: grid;
+  grid-template-columns: 34fr 48fr;
+  gap: 9%;
+  align-items: center;
+  padding: 5% 12%;
+  margin-top: 36px;
+  border-radius: var(--round);
+  background: repeating-linear-gradient(#fff7 0 1px,transparent 1px 32px),
+              repeating-linear-gradient(90deg,#fff7 0 1px,transparent 1px 32px), #e2efdf;
+}
+.lake-memories figure:last-child { rotate: 3deg; }
+.lake-memories figure:first-child { rotate: -3deg; }
+.lake-memories .image-zoom { width: 100%; }
+.shiji-page .case-section > p.sample-note {
+  max-width: none;
+  color: var(--muted);
+  font-size: 14px;
+  text-align: center;
+}
+.lake-try, .lake-source { max-width: 1030px; margin-inline: auto; }
+.lake-try {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding: clamp(24px, 4vw, 52px);
+  background: #194c3b;
+  color: white;
+  border-radius: var(--round);
+}
+.lake-try h2 { margin-bottom: 14px; font-size: clamp(26px, 3vw, 40px); }
+.lake-try p + p { margin-top: 8px; font-size: 14px; color: #cfe3d5; }
+.lake-try .project-action { background: #fff8dd; color: #143f34; }
+.lake-source { padding-block: 22px 36px; font-size: 14px; color: var(--muted); }
+.lake-source p + p { margin-top: 8px; }
+.lake-source a { color: var(--theme); text-decoration: underline; text-underline-offset: .25em; }
+@media (max-width: 1000px) {
+  .lake-copy { min-height: 41cqw; }
+  .preview-shiji .lake-phone { width: 24%; right: 28%; }
+  .lake-copy .project-description { max-width: 14em; }
+}
+@media (max-width: 700px) {
+  .lake-copy {
+    width: 100%;
+    padding: 7% 5.5% 73%;
+  }
+  .lake-copy h1, .work-entry-list:not(.list-mode) .work-shiji .project-title { font-size: 17cqw; }
+  .lake-copy .project-description {
+    font-size: clamp(14px, 4.1cqw, 20px);
+    margin-block: 2.2cqw 4cqw;
+  }
+  .lake-copy .project-action { font-size: 13px; padding: 8px 15px; gap: 10px; }
+  .preview-shiji .lake-phone { top: auto; width: 42%; right: 43%; bottom: -23cqw; rotate: -7deg; }
+  .lake-view { width: 181%; top: auto; bottom: 12%; mask-image: linear-gradient(transparent, black 14%); }
+  .noodles { width: 35%; right: 1.8%; bottom: 1%; }
+  .buns { width: 25%; bottom: auto; right: 3%; top: 6%; mix-blend-mode: multiply; }
+  .lake-memories { padding: 8% 5%; grid-template-columns: 40fr 50fr; gap: 6%; }
+  .lake-memories img { border-radius: 6px; }
+  .lake-try { align-items: start; flex-direction: column; }
+}
+@media (hover:hover) and (prefers-reduced-motion:no-preference) {
+  .shiji-page .project-action:hover { transform: translateY(-3px); }
+}

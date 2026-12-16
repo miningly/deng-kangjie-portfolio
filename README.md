@@ -5,6 +5,7 @@ A responsive static portfolio site for product experience and visual system case
 ## Contents
 
 - `index.html` - Personal homepage with the selected works directory, profile, design directions, and contact section.
+- `shiji.html` - 食迹 · 西湖寻味 case study. The standalone map in `assets/shiji/food-map.html` opens on demand. Screenshots include sample visits.
 - `movie.html` - Movie Box product experience case study.
 - `icons.html` - Future Home Icons visual system case study.
 - `styles.css` - Responsive visual system and layout styles.

@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="食迹 · 西湖寻味，杭州西湖区的美食探索与打卡地图。体验从筛选餐馆、收藏到生成足迹海报的完整过程。">
+  <title>食迹 · 西湖寻味｜邓康杰</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="shiji.css">
+</head>
+<body class="case-page shiji-page">
+  <a class="skip-link" href="#case-title">跳至正文</a>
+  <header class="site-header">
+    <div class="site-header-inner shell">
+      <a class="brand" href="index.html" aria-label="邓康杰，返回首页">
+        <span class="monogram" aria-hidden="true">DK<span>.</span></span>
+        <strong>邓康杰</strong>
+      </a>
+      <nav id="site-nav" class="site-nav" aria-label="主导航">
+        <a href="index.html#works">作品</a>
+        <a href="index.html#about">关于</a>
+        <a href="index.html#direction">方向</a>
+      </nav>
+      <div class="header-actions">
+        <a class="header-contact" href="index.html#contact">联系 <span aria-hidden="true">↗</span></a>
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="导航菜单"><span></span><span></span></button>
+      </div>
+    </div>
+  </header>
+
+  <main class="case-shell shell">
+    <nav class="case-rail" aria-label="本页目录">
+      <a class="back-link" href="index.html#works"><span aria-hidden="true">←</span> 全部作品</a>
+      <ol>
+        <li><a href="#find" data-spy>找店</a></li>
+        <li><a href="#save" data-spy>打卡</a></li>
+        <li><a href="#journal" data-spy>足迹</a></li>
+        <li><a href="#play" data-spy>体验</a></li>
+      </ol>
+      <div class="reading-progress" aria-hidden="true"></div>
+    </nav>
+    <article class="case-study" aria-labelledby="case-title">
+      <header class="lake-cover">
+        <div class="project-preview preview-shiji" data-art="shiji" aria-hidden="true"></div>
+        <div class="lake-copy">
+          <p class="project-label">交互设计 · Web 应用</p>
+          <h1 id="case-title" tabindex="-1">食迹</h1>
+          <p class="project-description">在西湖边找一家店，<br>给这一天留下一点滋味。</p>
+          <a class="project-action" href="assets/shiji/food-map.html" target="_blank" rel="noopener">体验地图 <span aria-hidden="true">↗</span></a>
+        </div>
+      </header>
+
+      <section id="find" class="case-section">
+        <div class="editorial">
+          <div>
+            <p class="eyebrow">地图探索</p>
+            <h2>中午去西湖边，<br>哪家杭帮菜开着？</h2>
+          </div>
+          <div>
+            <p>西湖区的这份地图数据里，157 家餐馆中只有 7 家提供了营业时间。如果只列出确定营业的店，许多值得考虑的地方就会消失。</p>
+            <p>我把结果分成两类。选中“杭帮菜”和“午餐”后，1 家店的营业记录符合时段，另有 12 家按品类推荐，标注“时间待确认”。赶时间的人也可以只看有匹配记录的店。</p>
+          </div>
+        </div>
+        <div class="comparison lake-compare">
+          <div class="choice-bar" role="group" aria-label="查看找店过程" hidden>
+            <button type="button" aria-pressed="true">筛选午餐</button>
+            <button type="button" aria-pressed="false">选中楼外楼</button>
+          </div>
+          <div class="case-gallery" aria-live="polite">
+            <figure>
+              <img src="assets/shiji/lunch.png" width="1650" height="975" alt="杭帮菜午餐列表，分别标出时段匹配和按品类推荐的店" loading="lazy">
+              <figcaption>一边看列表，一边比较餐馆与湖岸的距离。</figcaption>
+            </figure>
+            <figure>
+              <img src="assets/shiji/west.png" width="1650" height="975" alt="地图聚焦孤山路附近的楼外楼，显示橙色花形标记和餐馆卡片" loading="lazy">
+              <figcaption>选中餐馆后，橙色花形标记和店名一起指向目的地。</figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <section id="save" class="case-section split-story">
+        <div class="story-copy">
+          <p class="eyebrow">收藏与打卡</p>
+          <h2>先存下想去的店，<br>吃过再记一笔</h2>
+          <p>路过楼外楼，今天来不及排队，可以先收藏。下次从“想去”列表打开详情，附近街道和营业资料都在店名下方。</p>
+          <p>从餐馆进入打卡页，店名和位置已经填好。记下菜品、评分或照片，保存后，这家店就会出现在“已打卡”里。以后取消收藏，之前的记录和照片也会留在足迹里。</p>
+        </div>
+        <div class="comparison">
+          <div class="choice-bar" role="group" aria-label="查看从收藏到打卡的界面" hidden>
+            <button type="button" aria-pressed="false">收藏</button>
+            <button type="button" aria-pressed="true">详情</button>
+            <button type="button" aria-pressed="false">打卡</button>
+          </div>
+          <div class="case-gallery" aria-live="polite">
+            <figure>
+              <img src="assets/shiji/saved.png" width="780" height="1688" loading="lazy" alt="我的收藏，按想去与已打卡分类">
+              <figcaption>把想去的店留给下一次出门。</figcaption>
+            </figure>
+            <figure>
+              <img src="assets/shiji/detail.png" width="780" height="1688" loading="lazy" alt="楼外楼详情页，标有孤山路附近及暂无营业时间资料">
+              <figcaption>缺少门牌信息时，用“附近”说明位置精度。</figcaption>
+            </figure>
+            <figure>
+              <img src="assets/shiji/form.png" width="780" height="1688" loading="lazy" alt="楼外楼打卡表单，填写口味、评分和菜品笔记">
+              <figcaption>打卡示例，到店校验使用模拟定位。</figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <section id="journal" class="case-section">
+        <div class="editorial">
+          <div>
+            <p class="eyebrow">我的足迹</p>
+            <h2>这个月，<br>我最常吃什么？</h2>
+          </div>
+          <div>
+            <p>在口味分布里点“面食”，时间线就只留下吃面的日子。翻到那碗加笋的片儿川，点进餐馆再返回，之前的筛选和阅读位置都会保留。</p>
+            <p>分享时，最近四次打卡会排成一张西湖明信片。照片和笔记只保存在当前浏览器里，下载海报后就能把这几餐带走。</p>
+          </div>
+        </div>
+        <div class="lake-memories case-gallery">
+          <figure>
+            <img src="assets/shiji/journal.png" width="780" height="1688" loading="lazy" alt="足迹页显示四次打卡的口味分布与日期">
+            <figcaption>按月回看足迹</figcaption>
+          </figure>
+          <figure>
+            <img src="assets/shiji/poster.png" width="1440" height="2016" loading="lazy" alt="由食迹导出的四次打卡分享海报">
+            <figcaption>导出的 PNG 海报</figcaption>
+          </figure>
+        </div>
+        <p class="sample-note">图中打卡、评分和笔记均为演示数据，菜品插画仅作示意。</p>
+      </section>
+
+      <section id="play" class="lake-try">
+        <div>
+          <h2>下一餐，去哪里？</h2>
+          <p>打开地图，试试搜索“楼外楼”，或者点骰子随机选一家。</p>
+          <p>地图可离线打开，首次加载约 15 MB。建议使用 Chrome 或 Edge。</p>
+        </div>
+        <a class="project-action" href="assets/shiji/food-map.html" target="_blank" rel="noopener">体验地图 <span aria-hidden="true">↗</span></a>
+      </section>
+      <div class="lake-source">
+        <p>底图与餐馆数据来自 <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap 贡献者</a>，按 ODbL 1.0 授权。数据快照取自 2026 年 12 月 6 日，营业情况以门店为准。</p>
+        <p><a href="https://github.com/miningly/west-lake-food-map">项目源码 ↗</a>　<a href="assets/shiji/credits.txt">素材与许可</a></p>
+      </div>
+
+      <footer id="next" class="case-footer">
+        <a href="bounce.html" class="next-case">
+          <span><small>下一项作品 · 交互设计</small><strong>蹦动 BOUNCE</strong></span>
+          <span class="circle-arrow" aria-hidden="true">↗</span>
+        </a>
+        <nav class="project-dock" aria-label="作品切换">
+          <a href="shiji.html" aria-current="page">食迹</a>
+          <a href="bounce.html">蹦动 BOUNCE</a>
+          <a href="movie.html">电影盒子</a>
+          <a href="icons.html">未来家居图标</a>
+        </nav>
+      </footer>
+    </article>
+  </main>
+  <dialog class="lightbox" aria-label="图片预览">
+    <div class="viewer-tools">
+      <p></p>
+      <button class="viewer-scale" type="button" aria-pressed="false">放大</button>
+      <button class="lightbox-close" type="button" aria-label="关闭图片预览">×</button>
+    </div>
+    <div class="viewer-stage" tabindex="0" aria-label="图片区域，放大后可滚动查看"><img alt=""></div>
+  </dialog>
+  <script src="projects.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
