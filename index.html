@@ -3,48 +3,87 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="邓康杰的设计作品集，关注产品体验与视觉系统。">
+  <meta name="description" content="邓康杰的设计作品集。探索食迹、蹦动、电影盒子与未来家居图标背后的设计过程。">
   <title>邓康杰｜设计作品集</title>
   <link rel="stylesheet" href="styles.css">
   <link rel="stylesheet" href="shiji.css">
+  <link rel="stylesheet" href="home.css">
+  <script>
+    try {
+      if (localStorage.getItem('dk-theme') === 'dark') document.documentElement.dataset.theme = 'dark';
+    } catch {}
+  </script>
 </head>
 <body class="home-page">
-  <a class="skip-link" href="#main">跳至正文</a>
-  <header class="site-header">
-    <div class="site-header-inner shell">
-      <a class="brand" href="index.html" aria-label="邓康杰，返回首页">
-        <span class="monogram" aria-hidden="true">DK<span>.</span></span>
-        <strong>邓康杰</strong>
-      </a>
-      <nav id="site-nav" class="site-nav" aria-label="主导航">
-        <a href="#works">作品</a>
-        <a href="#about">关于</a>
-        <a href="#direction">方向</a>
-      </nav>
-      <div class="header-actions">
-        <a class="header-contact" href="#contact">联系 <span aria-hidden="true">↗</span></a>
-        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="导航菜单"><span></span><span></span></button>
-      </div>
-    </div>
-  </header>
-
+  <script src="case-transition.js"></script>
+  <a class="skip-link" href="#works">跳至作品</a>
+  <nav class="index-nav" aria-label="主导航">
+    <a href="#main" aria-current="location">首页</a>
+    <a href="#works">作品</a>
+    <div class="case-index"></div>
+    <a href="#about">关于</a>
+  </nav>
+  <button class="mode" type="button" role="switch" aria-checked="false" aria-label="深色模式" hidden>
+    <span aria-hidden="true"></span>Mode
+  </button>
+  <canvas class="ink-field" aria-hidden="true"></canvas>
   <main id="main" tabindex="-1">
-    <section class="home-hero shell" aria-labelledby="hello">
-      <div class="greeting">
-        <h1 id="hello">
-          <span class="hello-line">你好，<svg viewBox="0 0 208 83" aria-hidden="true">
-            <g stroke="currentColor" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" fill="none">
-              <path pathLength="1" d="M28 12L8 70M68 8Q48 47 48 71M6 49Q31 40 63 37"/>
-              <path pathLength="1" d="M58 61Q92 49 86 42C76 32 54 71 77 69C99 67 117 17 111 12C103 6 82 81 105 67C122 56 146 6 133 13C123 20 101 96 137 57"/>
-              <path pathLength="1" d="M151 44C137 39 124 76 144 68C157 63 163 42 151 44Q151 56 167 48M189 15L175 51M170 67l2 -3"/>
-            </g>
-          </svg></span>
-          <span>我是<span class="signature">邓康杰<svg viewBox="0 0 250 30" preserveAspectRatio="none" aria-hidden="true">
-            <path pathLength="1" d="M4 25Q126 -2 244 7Q136 10 54 26Q170 14 229 21" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="6"/>
-          </svg></span></span>
-        </h1>
-        <p class="home-intro">我关注人与界面、信息和日常物件如何互动。<br>我从真实场景出发，让复杂的任务更容易完成。</p>
+    <section class="intro" aria-labelledby="identity">
+      <header class="identity">
+        <h1 id="identity"><a href="#about">邓康杰 <span aria-hidden="true">→</span></a></h1>
+        <p lang="en">Deng Kangjie</p>
+        <a href="https://github.com/miningly" lang="en">GitHub <span aria-hidden="true">↗</span></a>
+      </header>
+      <div class="edition">
+        <strong lang="en">Portfolio 2026</strong>
+        <p>产品体验 · 交互设计 · 视觉系统</p>
       </div>
+      <button class="particle-mark" type="button" aria-label="DK. 粒子标志，点击切换作品图形" disabled>
+        <span aria-hidden="true">DK<span>.</span></span>
+      </button>
+      <div class="shape-caption" aria-live="polite"></div>
+      <p class="manifesto">从日常生活出发，<br>让复杂的任务更容易完成。</p>
+      <a class="down" href="#works" aria-label="浏览精选作品">
+        <svg viewBox="0 0 30 54" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2" aria-hidden="true">
+          <path d="M15 4v45M5 36l10 14 10-14"/>
+        </svg>
+      </a>
+    </section>
+
+    <section id="works" aria-label="作品画廊">
+      <div class="walkway">
+        <div class="identity"><a href="#about"><strong>邓康杰 →</strong></a><p lang="en">Deng Kangjie</p></div>
+        <div class="edition"><strong lang="en">Portfolio 2026</strong><p>产品体验 · 交互设计 · 视觉系统</p></div>
+        <h2><a href="#work-shiji-panel">进入作品画廊<span lang="en">Selected Works · 2026</span></a></h2>
+      </div>
+    </section>
+    <button type="button" class="open-archive" hidden>全部作品 <span class="tile-icon"></span></button>
+    <dialog class="catalogue" aria-labelledby="works-title" open>
+      <div class="folio">
+      <div class="section-row">
+        <h2 id="works-title">精选作品 <sup>04</sup></h2>
+        <div class="view-controls" role="group" aria-label="作品展示方式" hidden>
+          <button type="button" data-layout="grid" aria-label="画廊视图" aria-pressed="true"><span class="tile-icon"></span></button>
+          <button type="button" data-layout="list" aria-label="列表视图" aria-pressed="false"><span class="list-icon"></span></button>
+        </div>
+        <button type="button" class="close-archive" aria-label="关闭全部作品">×</button>
+      </div>
+      <div id="work-entry-list" class="archive">
+        <a href="shiji.html">食迹 · 西湖寻味</a>
+        <a href="bounce.html">蹦动 BOUNCE</a>
+        <a href="movie.html">电影盒子</a>
+        <a href="icons.html">未来家居图标</a>
+      </div>
+      </div>
+    </dialog>
+
+    <section id="about" class="folio" aria-labelledby="about-title">
+      <div class="bio">
+        <div>
+          <h2 id="about-title">关于我</h2>
+          <p>你好，我是邓康杰。我关注人、界面和日常物件之间的互动。</p>
+          <p>午饭去哪吃？今天能练多久？我喜欢从这些小问题开始，观察人们在哪里犹豫，再用原型试一试，看看哪一步可以更简单。</p>
+        </div>
       <button class="pal" type="button" aria-label="和小电脑打招呼">
         <svg viewBox="0 0 600 430" fill="none" stroke="#191919" stroke-width="4.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <defs>
@@ -128,61 +167,26 @@
           </g>
         </svg>
       </button>
-    </section>
-
-    <section id="works" class="work-entry shell" aria-labelledby="works-title">
-      <div class="work-bar">
-        <h2 id="works-title">精选作品 <span lang="en">Selected Works</span>
-          <svg viewBox="0 0 94 46" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 17C17 2 50 1 51 17S28 31 35 16C42 1 83 11 81 41M67 29l14 12 10 -16"/></svg></h2>
-        <div class="view-controls" role="group" aria-label="作品展示方式" hidden>
-          <button type="button" data-layout="grid" aria-label="画廊视图" aria-pressed="true"><span class="tile-icon"></span></button>
-          <button type="button" data-layout="list" aria-label="列表视图" aria-pressed="false"><span class="list-icon"></span></button>
-        </div>
       </div>
-      <div id="work-entry-list" class="work-entry-list">
-        <a href="shiji.html">食迹</a>
-        <a href="bounce.html">蹦动 BOUNCE</a>
-        <a href="movie.html">电影盒子</a>
-        <a href="icons.html">未来家居图标</a>
-      </div>
-    </section>
-
-    <section id="about" class="profile-section" aria-labelledby="about-title">
-      <div class="profile-layout shell">
-        <div><p class="eyebrow" lang="en">About</p><h2 id="about-title">把观察变成<br>清晰的体验</h2>
-          <svg class="sunshine" viewBox="0 0 124 124" aria-hidden="true">
-            <path fill="#ffdd48" stroke="#191919" stroke-width="3" stroke-linejoin="round" d="M63 3L73 22L93 10L94 33L118 33L105 53L122 64L103 75L114 96L91 95L89 115L71 105L60 122L49 104L29 114L30 93L7 92L19 73L2 61L21 49L11 29L33 31L34 8L52 21Z"/>
-            <g fill="#191919">
-              <ellipse cx="47" cy="52" rx="5.5" ry="11"/>
-              <ellipse cx="75" cy="52" rx="5.5" ry="11"/>
-              <path d="M39 68Q60 97 84 67" fill="none" stroke="#191919" stroke-width="5" stroke-linecap="round"/>
-            </g>
-          </svg></div>
-        <div class="profile-copy">
-          <p>我正在积累产品设计、交互设计和视觉系统方面的实践。我在意设计是否回应真实需求，是否能让用户少犹豫一步。</p>
-          <p>我的工作通常从用户、场景和信息结构开始，再通过流程、界面和视觉规则，把想法推进到可以被使用的状态。</p>
-        </div>
-      </div>
-    </section>
-
-    <section id="direction" class="direction-section shell" aria-labelledby="direction-title">
-      <div class="section-heading"><div><p class="eyebrow" lang="en">Design practice</p><h2 id="direction-title">设计方向</h2></div></div>
-      <div class="direction-grid">
-        <article><h3><svg viewBox="0 0 42 42" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"><path fill="#ff562a" d="M6 3L37 18L24 22L34 34L27 39L17 26L10 36Z"/></svg>产品体验</h3><p>从需求分析、信息架构到任务流程，帮助用户更快理解并完成下一步。</p></article>
-        <article><h3><svg viewBox="0 0 42 42" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"><circle cx="16" cy="17" r="13" fill="#ffdc40"/><rect x="16" y="15" width="22" height="22" rx="4" fill="#89acff"/></svg>视觉系统</h3><p>用网格、比例、线条和组件建立可识别、可延展的视觉语言。</p></article>
-        <article><h3><svg viewBox="0 0 42 42" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"><path fill="#ffdb44" d="M6 35Q1 7 37 4Q42 37 6 35Z"/><path d="M4 39L26 16M16 27L15 18M16 27L24 26"/></svg>持续学习</h3><p>在每个项目里记录判断依据，让设计过程能够被复盘和继续使用。</p></article>
-      </div>
+      <section id="direction" aria-labelledby="direction-title">
+        <h3 id="direction-title">设计方向</h3>
+        <dl class="practice">
+          <div><dt>产品体验</dt><dd>从找餐馆到选电影，梳理人们做决定时最需要的信息。</dd></div>
+          <div><dt>交互设计</dt><dd>用可操作的原型，推敲筛选、打卡和调整训练计划时的反馈。</dd></div>
+          <div><dt>视觉系统</dt><dd>从一个家庭场景出发，为一组图标建立统一的比例和线条规则。</dd></div>
+        </dl>
+      </section>
+      <footer id="contact">
+        <a href="https://github.com/miningly">联系我 · GitHub ↗</a>
+        <small lang="en">© 2026 Deng Kangjie</small>
+        <a href="#main">返回顶部 ↑</a>
+      </footer>
     </section>
   </main>
-
-  <footer id="contact" class="site-footer">
-    <div class="footer-inner shell">
-      <div><p class="eyebrow" lang="en">Contact</p><h2>联系</h2><p>联系方式待补充。</p></div>
-      <a href="#main">返回顶部 <span aria-hidden="true">↑</span></a>
-      <small lang="en">© 2026 Deng Kangjie</small>
-    </div>
-  </footer>
   <script src="projects.js"></script>
   <script src="script.js"></script>
+  <script src="home.js"></script>
+  <script src="project-scenes.js"></script>
+  <script src="particles.js"></script>
 </body>
 </html>

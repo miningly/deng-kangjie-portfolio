@@ -6,8 +6,11 @@
     <meta name="description" content="面向居家活动的智能家居图标系统设计项目。">
     <title>未来家居图标｜邓康杰</title>
     <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="icons.css">
   </head>
   <body class="case-page icons-page">
+    <script src="case-transition.js"></script>
+    <div class="icon-sky" aria-hidden="true"></div>
     <a class="skip-link" href="#case-title">跳至正文</a>
     <header class="site-header">
       <div class="site-header-inner shell">
@@ -38,38 +41,52 @@
         <div class="reading-progress" aria-hidden="true"></div>
       </nav>
       <article class="case-study" aria-labelledby="case-title">
-        <header class="case-top">
-          <div>
-            <p class="eyebrow">视觉系统 · 2026 年</p>
-            <h1 id="case-title" tabindex="-1">未来家居图标</h1>
-            <p class="case-concept">智能家居活动图标</p>
-            <p class="case-lead">为家庭活动和智能设备状态建立一套易识别、可扩展的单色线性图标语言。</p>
-            <ul class="case-tags"><li>3～8 人同住的家庭</li><li>老人和孩子</li><li>人物、动作与空间</li></ul>
+        <header class="icon-hero" id="overview">
+          <div class="icon-intro">
+            <div>
+              <p class="eyebrow">视觉系统 · 2026 年</p>
+              <h1 id="case-title" tabindex="-1">未来家居图标</h1>
+            </div>
+            <p class="case-lead">用一套单色线性图标，<br>让家人的日常活动与设备状态一目了然。</p>
           </div>
-          <div class="project-preview preview-icons" data-art="icons" aria-hidden="true"></div>
+          <section class="icon-carousel" aria-label="居家活动图标" aria-roledescription="轮播">
+            <div class="icon-track case-gallery">
+              <img src="assets/icons/TJ-1.png" alt="沐浴图标" width="512" height="512" draggable="false">
+              <img src="assets/icons/TJ-2.png" alt="烹饪图标" width="512" height="512" draggable="false">
+              <img src="assets/icons/TJ-3.png" alt="观影图标" width="512" height="512" draggable="false">
+              <img src="assets/icons/TJ-4.png" alt="清洁图标" width="512" height="512" draggable="false">
+              <img src="assets/icons/TJ-5.png" alt="睡眠图标" width="512" height="512" draggable="false">
+              <img src="assets/icons/TJ-6.png" alt="运动图标" width="512" height="512" draggable="false">
+              <img src="assets/icons/TJ-7.png" alt="家庭互动图标" width="512" height="512" draggable="false">
+              <img src="assets/icons/TJ-8.png" alt="阅读图标" width="512" height="512" draggable="false">
+              <img src="assets/icons/TJ-9.png" alt="家庭成员图标" width="512" height="512" draggable="false">
+              <img src="assets/icons/TJ-10.png" alt="居家图标" width="512" height="512" draggable="false">
+            </div>
+            <div class="icon-controls" hidden>
+              <span class="icon-hint" aria-hidden="true">
+                <svg width="26" height="18" viewBox="0 0 26 18" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none">
+                  <path d="M5 5 1 9l4 4M21 5l4 4-4 4M1 9h24"/>
+                </svg>左右拖动
+              </span>
+              <div class="icon-steps" aria-hidden="true"></div>
+              <div class="icon-arrows">
+                <button type="button" aria-label="上一个图标" data-step="-1">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg>
+                </button>
+                <button type="button" aria-label="下一个图标" data-step="1">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
+                </button>
+              </div>
+            </div>
+            <span class="icon-announcement" role="status"></span>
+          </section>
         </header>
-
-        <figure id="overview" class="case-cover icon-cover">
-          <div class="icon-wall case-gallery">
-            <figure><img src="assets/icons/TJ-1.png" alt="浴缸图标" loading="lazy" decoding="async"><figcaption>沐浴</figcaption></figure>
-            <figure><img src="assets/icons/TJ-2.png" alt="烹饪图标" loading="lazy" decoding="async"><figcaption>烹饪</figcaption></figure>
-            <figure><img src="assets/icons/TJ-3.png" alt="观影图标" loading="lazy" decoding="async"><figcaption>观影</figcaption></figure>
-            <figure><img src="assets/icons/TJ-4.png" alt="清洁图标" loading="lazy" decoding="async"><figcaption>清洁</figcaption></figure>
-            <figure><img src="assets/icons/TJ-5.png" alt="睡眠图标" loading="lazy" decoding="async"><figcaption>睡眠</figcaption></figure>
-            <figure><img src="assets/icons/TJ-6.png" alt="运动图标" loading="lazy" decoding="async"><figcaption>运动</figcaption></figure>
-            <figure><img src="assets/icons/TJ-7.png" alt="家庭互动图标" loading="lazy" decoding="async"><figcaption>家庭互动</figcaption></figure>
-            <figure><img src="assets/icons/TJ-8.png" alt="阅读图标" loading="lazy" decoding="async"><figcaption>阅读</figcaption></figure>
-            <figure><img src="assets/icons/TJ-9.png" alt="家庭成员图标" loading="lazy" decoding="async"><figcaption>家庭成员</figcaption></figure>
-            <figure><img src="assets/icons/TJ-10.png" alt="居家图标" loading="lazy" decoding="async"><figcaption>居家</figcaption></figure>
-          </div>
-          <figcaption>居家活动图标一览</figcaption>
-        </figure>
 
         <dl class="case-meta" aria-label="项目信息">
           <div><dt>项目类型</dt><dd>课程项目，视觉系统</dd></div>
           <div><dt>项目时间</dt><dd>2026 年</dd></div>
           <div><dt>设计目标</dt><dd>在小尺寸中保持清晰识别，并让不同活动共享同一套视觉规则。</dd></div>
-          <div><dt>设计对象</dt><dd>需要远程查看家庭成员活动、控制设备和调节环境的用户。</dd></div>
+          <div><dt>设计对象</dt><dd>3～8 人同住的家庭，包括老人和孩子。家庭成员可以远程查看家人的活动、控制设备和调节环境。</dd></div>
           <div><dt>图标规范</dt><dd>24 × 24 网格、20 × 20 安全区、1 px 线宽、圆角线条、单色使用和一致的安全边距。</dd></div>
         </dl>
 
@@ -153,5 +170,6 @@
     </dialog>
     <script src="projects.js"></script>
     <script src="script.js"></script>
+    <script src="icons.js"></script>
   </body>
 </html>
