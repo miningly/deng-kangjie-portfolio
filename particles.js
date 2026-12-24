@@ -78,12 +78,16 @@
     const gl = canvas.getContext('webgl', { alpha: true, antialias: false, depth: false });
     if (!gl) {
       const ctx = canvas.getContext('2d');
-      return (ink, palette) => {
+      return palette => {
+        const colors = [];
+        for (let i = 0; i < palette.length; i += 3) {
+          colors.push(`rgb(${palette[i]*255},${palette[i+1]*255},${palette[i+2]*255})`);
+        }
         ctx.clearRect(0, 0, canvas.width, canvas.height);
         ctx.globalAlpha = .86;
         for (let i = 0; i < cloud.length; i += 4) {
           const size = cloud[i + 2];
-          ctx.fillStyle = palette[cloud[i + 3]] || ink;
+          ctx.fillStyle = colors[cloud[i + 3]];
           ctx.fillRect(cloud[i] - size / 2, cloud[i + 1] - size / 2, size, size);
         }
       };
@@ -99,21 +103,19 @@
     shader(gl.VERTEX_SHADER, `
       attribute vec4 point;
       uniform vec2 dimensions;
-      varying lowp float accent;
+      uniform vec3 palette[25];
+      varying lowp vec3 color;
       void main() {
         vec2 xy = point.xy / dimensions * 2.0 - 1.0;
         gl_Position = vec4(xy.x,-xy.y,0.,1.);
         gl_PointSize = point.z;
-        accent = point.w;
+        color = palette[int(point.w)];
       }`);
     shader(gl.FRAGMENT_SHADER, `
       precision mediump float;
-      varying lowp float accent;
-      uniform vec3 ink, highlight, mint, gold, sky;
+      varying lowp vec3 color;
       void main() {
         float mask = 1.0 - smoothstep(.22, .5, length(gl_PointCoord - vec2(.5)));
-        vec3 color = accent < .5 ? ink : accent < 1.5 ? highlight :
-                     accent < 2.5 ? mint : accent < 3.5 ? gold : sky;
         gl_FragColor = vec4(color,mask * .94);
       }`);
     gl.linkProgram(program);
@@ -127,15 +129,12 @@
     gl.enable(gl.BLEND);
     gl.blendFuncSeparate(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA, gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
     const dimensions = gl.getUniformLocation(program, 'dimensions');
-    const base = gl.getUniformLocation(program, 'ink');
-    const spots = ['highlight','mint','gold','sky'].map(name => gl.getUniformLocation(program, name));
-    const rgb = color => color.slice(1).match(/../g).map(value => parseInt(value, 16) / 255);
-    return (ink, palette) => {
+    const swatches = gl.getUniformLocation(program, 'palette[0]');
+    return palette => {
       gl.viewport(0, 0, canvas.width, canvas.height);
       gl.clear(gl.COLOR_BUFFER_BIT);
       gl.uniform2f(dimensions, canvas.width, canvas.height);
-      gl.uniform3fv(base, rgb(ink));
-      spots.forEach((spot, i) => gl.uniform3fv(spot, rgb(palette[i+1] || palette[1])));
+      gl.uniform3fv(swatches, palette);
       gl.bufferSubData(gl.ARRAY_BUFFER, 0, cloud);
       gl.drawArrays(gl.POINTS, 0, count);
     };
@@ -153,10 +152,9 @@
   const dark = ['#ff78be', '#67ebe3', '#d9ed72', '#9684f6'];
   const light = ['#cc2857', '#127a79', '#af710c', '#5641c9'];
   let width, height, scale, dpr, frame, last = 0, id = 0;
-  let scene = 0, phase = 0, orbit;
-  let stops = [];
+  let orbit;
   const pointer = { x: Infinity, y: Infinity };
-  const mascot = document.querySelector('.bio .pal');
+  const mascot = document.querySelector('.pal-slot');
 
   // Cache the paths in CSS pixels. Equal-distance samples keep the straight
   // sections and rounded corners of a frame equally dense.
@@ -210,18 +208,88 @@
     path = buildGateway();
     const box = mascot.getBoundingClientRect();
     orbit = { x: box.left + box.width / 2 - width/2, y: box.top + scrollY + box.height / 2, r: box.width * .61 };
-    stops = screens.map(screen => screen.getBoundingClientRect().top + scrollY);
-    onScroll();
-  }
-  function onScroll() {
-    const y = scrollY;
-    const selected = stops.findLastIndex(top => top <= y + height/2);
-    scene = Math.max(0, selected);
-    phase = (y - stops[scene]) / height;
     request();
   }
+
   function request() {
     if (!document.hidden && !frame) frame = requestAnimationFrame(render);
+  }
+
+  const clamp = n => Math.max(0, Math.min(1, n));
+  const smooth = n => n*n*(3-2*n);
+  const mix = (a,b,f) => a + (b-a)*f;
+  const first = new Float32Array(cloud.length);
+  const second = new Float32Array(cloud.length);
+  const palette = new Float32Array(25*3);
+  const lastScreen = screens.length - 1;
+
+  // Sample each live scene into a separate buffer before preparing its neighbour.
+  // Both buffers use the same particle IDs throughout the scroll.
+  function sample(index, buffer, t, dt, still) {
+    const project = screens[index].dataset.project;
+    const art = project && projects.prepare(project, width, height, t, dt, pointer, still);
+    const points = targets[id];
+    const compact = width <= 740;
+    const baseSize = Math.max(.58, Math.min(1.55, scale)) * (count < 10000 ? 1.42 : 1);
+    const tilt = Math.sin(t*.76)*.085;
+    const orbitX = homeScroll.flight?.x ?? orbit.x;
+    const orbitY = homeScroll.flight?.y ?? (orbit.y - scrollY - height/2);
+    const orbitRadius = homeScroll.flight?.radius ?? orbit.r;
+    const exit = smooth(clamp((-orbitY/height-.25)/.42));
+    const layers = index === 1 && Array.from({length:9}, (_, n) => {
+      const angle = Math.sin(t*.37+n*.25)*.11;
+      const factor = 1 + .018*Math.sin(t + n*.5);
+      return { cos: Math.cos(angle)*factor, sin: Math.sin(angle)*factor };
+    });
+    for (let i = 0; i < count; i++) {
+      const p = particles[i];
+      const b = i*4;
+      if (art) {
+        const point = art.sample(p, i);
+        buffer[b] = point.x;
+        buffer[b+1] = point.y;
+        buffer[b+2] = point.size * p.size * (count < 10000 ? .96 : 1);
+        buffer[b+3] = point.color;
+        continue;
+      }
+      const motion = t * p.mass + p.phase;
+      const wave = Math.sin(motion);
+      const drift = Math.cos(motion * 1.4);
+      if (index === 0) {
+        const projection = scale * 1800 / (1800 - p.z);
+        buffer[b] = (points[i*3] + wave*4 + p.z*tilt) * projection;
+        buffer[b+1] = (points[i*3+1] + drift*4) * projection;
+        buffer[b+2] = p.size * baseSize * (id ? .72 : 1) * (1 + .08*wave);
+        buffer[b+3] = points[i*3+2];
+      } else if (index === lastScreen) {
+        const a = p.turn + t*.14;
+        const r = orbitRadius * (1 + .06 * wave + p.z*.0018);
+        const x = Math.cos(a)*r;
+        buffer[b] = mix(orbitX+x, Math.cos(a)*width*.49, exit);
+        buffer[b+1] = mix(orbitY+Math.sin(a)*r*.52-x*.22, Math.sin(a)*height*.49, exit);
+        buffer[b+2] = i%6 === 0 ? p.size*.78 : 0;
+        buffer[b+3] = p.layer%4 + 1;
+      } else {
+        const {cos,sin} = layers[p.layer];
+        const u = path[i*2], v = path[i*2+1];
+        buffer[b] = p.dust ? Math.sin(p.turn + t*.013)*width*.61 : u*cos - v*sin + p.jitter + wave*.85;
+        buffer[b+1] = p.dust ? Math.sin(p.phase + t*.021)*height*.59 : u*sin + v*cos + p.jitter + drift*.85;
+        buffer[b+2] = p.size * (.47 + p.layer*.041) * (compact ? .82 : 1) * (p.dust ? .8 : 1);
+        buffer[b+3] = p.layer%4 + 1;
+      }
+    }
+    const theme = art?.theme || [dark, light];
+    const colors = new Float32Array(15);
+    for (let i = 0; i < 5; i++) {
+      const accent = index === 0 && i > 0 ? accents[id] : null;
+      const day = parseInt((accent || theme[1][i-1] || '#10100f').slice(1),16);
+      const night = parseInt((accent || theme[0][i-1] || '#faf9f5').slice(1),16);
+      for (let j = 0; j < 3; j++) {
+        const shift = 16 - j*8;
+        colors[i*3+j] = mix((day>>shift)&255,(night>>shift)&255,homeScroll.night)/255;
+      }
+    }
+    return colors;
   }
 
   function render(time) {
@@ -230,73 +298,44 @@
     const dt = Math.max(.08, Math.min(2, (time - last) / 16.67));
     last = time;
     const t = still ? 0 : time * .001;
-    const night = document.documentElement.dataset.theme === 'dark';
-    const colors = night ? dark : light;
-    const points = targets[id];
     const damping = Math.pow(.765, dt);
-    const intro = scene === 0;
-    const about = scene === screens.length - 1;
-    const gateway = scene === 1;
-    const project = screens[scene].dataset.project;
-    const art = project && projects.prepare(project, width, height, t, dt, pointer, night, still);
-    const zoom = still ? 1 : Math.exp(-Math.abs(phase)*.7);
-    const travel = still || about ? 0 : Math.max(-1, Math.min(1, phase * 2));
-    const baseSize = Math.max(.58, Math.min(1.55, scale)) * (count < 10000 ? 1.42 : 1);
-    const tilt = Math.sin(t * .76) * .085;
-    const orbitY = orbit.y - scrollY - height/2;
-    const compact = width <= 740;
-    const radius = project === 'icons' ? (compact ? 5 : 11) : compact ? 18 : 28;
-    const layers = gateway && Array.from({length:9}, (_, n) => {
-      const f = n / 8;
-      const angle = Math.sin(t*.37+f*2) * .11 + travel * (.45-f*.37);
-      const factor = Math.exp(travel * (.45 + f * .4)) * (1 + .018*Math.sin(t + f*4));
-      return { cos: Math.cos(angle)*factor, sin: Math.sin(angle)*factor };
-    });
-    for (let i = 0; i < count; i++) {
-      const p = particles[i];
-      const motion = t * p.mass + p.phase;
-      const wave = art ? 0 : Math.sin(motion);
-      const drift = art ? 0 : Math.cos(motion * 1.4);
-      const b = i*4;
-      let x, y, size, color;
-      if (intro) {
-        const projection = scale * 1800 / (1800 - p.z);
-        const scatter = travel * travel;
-        x = (points[i*3] + wave*4 + p.z*tilt + scatter*470*drift) * projection;
-        y = (points[i*3+1] + drift*4 + scatter*370*wave) * projection;
-        size = p.size * baseSize * (id ? .72 : 1) * (1 + .08*wave);
-        color = points[i*3+2];
-      } else if (about) {
-        const a = p.turn + t*.14;
-        const r = orbit.r * (1 + .06 * wave + p.z*.0018);
-        x = orbit.x + Math.cos(a)*r;
-        y = orbitY + Math.sin(a)*r*.52 - (x-orbit.x)*.22;
-        size = (i % 6 === 0) ? p.size*.78 : 0;
-        color = p.layer % 4 + 1;
-        if (orbitY + orbit.r*.8 < -height/2) {
-          x = Math.cos(a) * width*.49;
-          y = Math.sin(a) * height*.49;
-        }
-      } else if (art) {
-        const point = art.sample(p, i);
-        x = point.x * zoom;
-        y = point.y * zoom - phase * height;
-        color = point.color;
-        size = point.size * p.size * (count < 10000 ? .96 : 1);
-      } else {
-        const {cos,sin} = layers[p.layer];
-        const u = path[i*2], v = path[i*2+1];
-        x = u*cos - v*sin + p.jitter + wave*.85;
-        y = u*sin + v*cos + p.jitter + drift*.85;
-        size = p.size * (.47 + p.layer * .041) * (compact ? .82 : 1);
-        color = p.layer%4+1;
-        if (p.dust) {
-          x = Math.sin(p.turn + t*.013) * width*.61;
-          y = Math.sin(p.phase + t*.021) * height*.59;
-          size *= .8;
+    const position = homeScroll.position;
+    const from = Math.floor(position);
+    const to = Math.min(lastScreen, from+1);
+    const phase = clamp((position-from-.12)/.76);
+    const blending = phase > 0 && phase < 1;
+    const weight = smooth(phase);
+    const active = weight < .5 ? from : to;
+    const project = screens[active].dataset.project;
+    const start = sample(blending ? from : active, first, t, dt, still);
+    const end = blending ? sample(to, second, t, dt, still) : start;
+    // Blend each possible source/destination colour pair once, not per point.
+    for (let a = 0; a < 5; a++) {
+      for (let b = 0; b < 5; b++) {
+        for (let j = 0; j < 3; j++) {
+          palette[(a*5+b)*3+j] = mix(start[a*3+j],end[b*3+j],weight);
         }
       }
-      // Recycle film particles outside the frame without sweeping across the picture.
+    }
+    const compact = width <= 740;
+    const radius = project === 'icons' ? (compact ? 5 : 11) : compact ? 18 : 28;
+    const stream = blending && projects.bridge(screens[from].dataset.project, from, width, height, t, phase);
+    for (let i = 0; i < count; i++) {
+      const p = particles[i];
+      const b = i*4;
+      let x = first[b], y = first[b+1], size = first[b+2];
+      const color = first[b+3]*5 + (blending ? second[b+3] : first[b+3]);
+      if (blending) {
+        // Individual strands leave and arrive slightly apart. The common
+        // envelope reaches zero at both ends, also when scrolling backwards.
+        const f = smooth(phase + (p.seed-.5)*.24*weight*(1-weight));
+        const bend = 4*f*(1-f);
+        const guide = stream(p,i);
+        const cross = smooth(clamp((f-.28)/.44));
+        x = mix(mix(x,second[b],cross),guide.x,bend);
+        y = mix(mix(y,second[b+1],cross),guide.y,bend);
+        size = mix(mix(size,second[b+2],f),p.size*.78,bend);
+      }
       const wrapped = project === 'movie' && Math.abs(p.x-x)>width && p.x*x<0;
       if (still || wrapped) {
         p.x = x; p.y = y; p.vx = p.vy = 0;
@@ -315,12 +354,12 @@
         p.x += p.vx * dt;
         p.y += p.vy * dt;
       }
-      cloud[b] = size ? (width*.5 + p.x) * dpr : -100;
+      cloud[b] = size*dpr > .38 ? (width*.5 + p.x) * dpr : -100;
       cloud[b+1] = (height*.5 + p.y) * dpr;
       cloud[b+2] = Math.max(1, size * dpr);
       cloud[b+3] = color;
     }
-    draw(night ? '#faf9f5' : '#10100f', intro ? [null, accents[id]] : [null,...(art?.palette || colors)]);
+    draw(palette);
     if (!still) request();
   }
   function choose(index) {
@@ -341,7 +380,7 @@
   function clearPointer() { pointer.x = pointer.y = Infinity; }
   window.addEventListener('pointerdown', event => {
     if (reduced.matches || event.button !== 0 || event.target.closest('a, button, dialog')) return;
-    const project = screens[scene].dataset.project;
+    const project = screens[Math.round(homeScroll.position)].dataset.project;
     if (project) projects.tap(event.clientX-width/2, event.clientY-height/2, project);
   });
   window.addEventListener('pointermove', event => {
@@ -350,7 +389,7 @@
   });
   window.addEventListener('pointerout', event => { if (!event.relatedTarget) clearPointer(); });
   window.addEventListener('pointerup', event => { if (event.pointerType !== 'mouse') clearPointer(); });
-  window.addEventListener('scroll', onScroll, {passive:true});
+  window.addEventListener('scroll', request, {passive:true});
   window.addEventListener('pointercancel', clearPointer);
   mark.addEventListener('click', () => choose(id + 1));
   mark.addEventListener('keydown', event => {

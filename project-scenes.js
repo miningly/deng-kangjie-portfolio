@@ -195,7 +195,7 @@ function createProjectScenes(particles) {
     return plot(cell.x + node.x*cell.c-node.y*cell.s + p.jitter*.55, cell.y + node.y*cell.c+node.x*cell.s + p.z*.014, color, weight);
   }
   const scenes = {shiji, bounce, movie, icons};
-  function prepare(project, width, height, time, dt, pointer, night, still) {
+  function prepare(project, width, height, time, dt, pointer, still) {
     w = width;
     h = height;
     t = time;
@@ -214,7 +214,59 @@ function createProjectScenes(particles) {
       speed += (target-speed)*.095*dt;
       filmOffset = still ? 0 : filmOffset + (speed+impact*1.4)*dt/60;
     }
-    return { sample: scenes[project], palette: themes[project][night ? 0 : 1] };
+    return { sample: scenes[project], theme: themes[project] };
   }
-  return {prepare, tap};
+  // At the midpoint of each morph the cloud follows a continuous curve.
+  // Phase controls its twist, so reversing the scroll retraces the same arc.
+  function bridge(project, index, width, height, time, phase) {
+    const turn = (phase-.5)*2.4;
+    const radius = min(width*.405, height*.39);
+    const stretch = min(1.65, width*.348/radius);
+    const spin = turn + time*.115;
+    const trail = {};
+    return (p,i) => {
+      const a = p.turn + spin;
+      const lane = (p.layer-4)/4;
+      const spread = lane + p.jitter*.025;
+      let x, y;
+      if (index === 1 || project === 'bounce' || project === 'movie') {
+        // The gateway flattens into the lake, then the running track unspools
+        // into film and its two edges fold into the icon grid.
+        const side = i%2 ? 1 : -1;
+        const u = p.u-.5;
+        const wave = u*tau + side*.7 + turn;
+        const curl = sin(wave*1.5+time*.53);
+        const twist = cos(wave-time*.28);
+        x = u*width*1.05;
+        if (index === 1) {
+          y = side*.208 + curl*.055 + spread*(.056+.045*twist);
+        } else if (project === 'bounce') {
+          x *= .88+.1*cos(wave);
+          y = side*(.205+.10*twist) + spread*(.052+.042*curl);
+        } else {
+          x *= .78;
+          y = side*(.222+.057*cos(wave*2+time*.48)) + spread*.073*twist;
+        }
+        y *= height;
+      } else {
+        // Peel the monogram into a vortex, wind the lake into lanes, then
+        // draw the icons together around the little computer in About.
+        const closing = project === 'icons';
+        const r = radius*(.79+.105*sin(3*a+spin) + spread*(.116+.083*cos(2*a+time*.27)));
+        const angle = a+lane*.33;
+        x = cos(angle)*r*stretch;
+        y = sin(angle)*r;
+        if (index === 0) y += x*.16*sin(spin);
+        if (project === 'shiji') y += radius*.14*sin(a*2+time*.37);
+        if (closing) {
+          x = x*.84 + width*.12*phase;
+          y = y*.68 - x*.25;
+        }
+      }
+      trail.x = x + p.jitter;
+      trail.y = y + p.z*.035;
+      return trail;
+    };
+  }
+  return {prepare, tap, bridge};
 }
